@@ -1,0 +1,54 @@
+# Dependências e artefatos de build
+node_modules/
+**/node_modules/
+target/
+**/target/
+dist/
+build/
+.next/
+.turbo/
+coverage/
+
+# Segredos e variáveis de ambiente (apenas templates são versionados)
+.env
+.env.*
+.env-*
+**/.env
+**/.env.*
+**/.env-*
+*.env
+!.env.example
+!**/.env.example
+
+# Bancos locais, chaves de circuito e estado privado de ferramentas
+*.db
+*.sqlite
+*.sqlite3
+*.zkey
+*.ptau
+.superpowers/
+.venv-audit/
+.venv/
+__pycache__/
+
+# Documentos de versão internos (não publicados)
+/WHAT-IS-MISSING-v3.en.md
+/UNBLOCKS-v3.en.md
+/stellaro-v3.patch.md
+/RULES-STELLARO-v9.md
+/RULES-STELLARO-v9.en.md
+/REVISAO-STELLARO-v3.md
+/REVIEW-STELLARO-v3.en.md
+/QA-DEVOPS-FIXES-v3.en.md
+/PROXIMOS-PASSOS-v3.md
+/PROMPT-CONTINUOUS-BUILD-v3.en.md
+/PROMPT-CONSTRUCAO-CONTINUA-v3.md
+/PATCH-v3.md
+/PATCH-v3.en.md
+/O-QUE-FALTA-v3.md
+/NEXT-STEPS-v3.en.md
+/MOBILE-APP-v3.en.md
+/DESBLOQUEIOS-v3.md
+/CORRECOES-QA-DEVOPS-v3.md
+/CONTRATOS-REDEPLOY-TESTNET-v3.md
+/CONTRACTS-REDEPLOY-TESTNET-v3.en.md

@@ -1,0 +1,63 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=0
+❌ error: transaction simulation failed: HostError: Error(Contract, #12)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(Contract, #12)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, mint_guarded], data:[GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, 2000000, 1000]
+
+WARN: mint_guarded failed; continuing with fallback payment mode if needed.
+stablecoin.balance_after_mint(source)=0
+stablecoin.mint_status=failed
+
+== [2/5] Configure BatchExecutor stablecoin/router ==
+stablecoin.has_balance_fn=false
+
+== [3/5] Execute Batch payment transaction ==
+batch.payment_mode=swap_fallback
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 1f82b169c5f5b742a5b6a6fd1f3f84db98305723ac5f74b02b8e18eef524c2ad
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/1f82b169c5f5b742a5b6a6fd1f3f84db98305723ac5f74b02b8e18eef524c2ad
+batch.execute_batch result=[
+  {
+    "gas_used": 0,
+    "return_value": "997000",
+    "success": true
+  }
+]
+stablecoin.balance_before(recipient)=0
+stablecoin.balance_after(recipient)=0
+batch.note=payment_fallback_to_swap_due_to_token_abi_or_balance
+
+== [4/5] Execute MEV protected order transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 9b1f19f55a64c6b4fbb9629fc5b2b874c7e0e172430457a8df6f97ea6111f493
+🌎 Sending transaction…
+❌ error: transaction submission failed: Some(
+    TransactionResult {
+        fee_charged: 12842,
+        result: TxFailed(
+            VecM(
+                [
+                    OpInner(
+                        InvokeHostFunction(
+                            Trapped,
+                        ),
+                    ),
+                ],
+            ),
+        ),
+        ext: V0,
+    },
+)
+WARN: mev_guard on-chain order creation failed; falling back to simulation validation.
+mev_guard.nonce(simulated)=0000000069e594050000000000207eda000000000000000100000000000003e8
+mev_guard.max_slippage_bps=500
+
+== [5/5] Final checks ==
+stablecoin.balance_final(source)=0
+mev.mode=simulation_fallback
+
+Transactional E2E completed successfully.

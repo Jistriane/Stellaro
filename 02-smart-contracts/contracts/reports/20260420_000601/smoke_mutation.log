@@ -1,0 +1,30 @@
+== Stellaro Testnet Integration Smoke ==
+Network: testnet
+Source account alias: <none>
+Source address: GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+Env file: /home/jistriane/Stellaro/Stellaro/contracts/.env-testnet
+RUN_MUTATIONS=1
+
+[1/4] Read-only checks: Stablecoin
+stablecoin.balance(source) = 0
+
+[2/4] Read-only checks: Batch Executor
+batch_executor.admin = GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+batch_executor.execution_count = 0
+batch_executor.total_gas_saved = 0
+
+[3/4] Read-only checks: MEV Guard
+mev_guard.admin = GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+mev_guard.max_slippage_bps = 500
+
+[4/4] Optional mutation checks
+Running admin set/get contract checks...
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 8db1f8062af01ab64d71f79c468ad3a3d34dd97afa391eace8fdac1948eedbfe
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/8db1f8062af01ab64d71f79c468ad3a3d34dd97afa391eace8fdac1948eedbfe
+batch_executor.stablecoin_contract = CAB2HQ7XQ2CS4ROO4E3PZVJASXUNEKWTDFGRRGIPVUFHGQC24HKZHJIZ (ok)
+SOROSWAP_ROUTER_CONTRACT_ID not set: skipping router mutation checks.
+
+Smoke finished (mutation mode).

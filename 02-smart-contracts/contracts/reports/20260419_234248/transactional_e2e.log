@@ -1,0 +1,8 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=0
+❌ error: transaction simulation failed: HostError: Error(Contract, #12)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(Contract, #12)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, mint_guarded], data:[GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, 2000000, 1000]
+

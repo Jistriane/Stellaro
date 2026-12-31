@@ -1,0 +1,2283 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 56c013e..64af320 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -205,35 +205,6 @@ jobs:
+         with:
+           sarif_file: 'trivy-results.sarif'
+ 
+-  security-agents:
+-    name: Security Audit Python Agents
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: actions/checkout@v4
+-        with:
+-          fetch-depth: 1
+-
+-      - name: Setup Python
+-        uses: actions/setup-python@v5
+-        with:
+-          python-version: '3.12'
+-
+-      - name: Install pip-audit
+-        run: |
+-          python -m pip install --upgrade pip
+-          python -m pip install pip-audit
+-
+-      - name: Run pip-audit
+-        run: |
+-          pip-audit -r agents/requirements.txt -f json -o pip-audit-report.json
+-
+-      - name: Upload pip-audit report
+-        if: always()
+-        uses: actions/upload-artifact@v4
+-        with:
+-          name: pip-audit-report
+-          path: pip-audit-report.json
+-
+   deploy-testnet:
+     name: Deploy to Testnet
+     needs: [test-contracts, test-backend, test-frontend]
+diff --git a/.github/workflows/security-gate.yml b/.github/workflows/security-gate.yml
+index d74953a..86557c2 100644
+--- a/.github/workflows/security-gate.yml
++++ b/.github/workflows/security-gate.yml
+@@ -69,34 +69,6 @@ jobs:
+           cargo install cargo-audit
+           cargo audit
+ 
+-  pip-audit:
+-    name: Pip Audit Agents Gate
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: actions/checkout@v4
+-        with:
+-          fetch-depth: 1
+-
+-      - name: Setup Python
+-        uses: actions/setup-python@v5
+-        with:
+-          python-version: '3.12'
+-
+-      - name: Install pip-audit
+-        run: |
+-          python -m pip install --upgrade pip
+-          python -m pip install pip-audit
+-
+-      - name: Run pip-audit
+-        run: pip-audit -r agents/requirements.txt -f json -o pip-audit-report.json
+-
+-      - name: Upload pip-audit report
+-        if: always()
+-        uses: actions/upload-artifact@v4
+-        with:
+-          name: pip-audit-report
+-          path: pip-audit-report.json
+-
+   sbom:
+     name: CycloneDX SBOM Generation
+     runs-on: ubuntu-latest
+diff --git a/Links Stellar.md b/Links Stellar.md
+deleted file mode 100644
+index f81845e..0000000
+--- a/Links Stellar.md	
++++ /dev/null
+@@ -1,22 +0,0 @@
+-# External Resources and Links
+-
+-This file collects useful public references and community projects related to Stellar and Soroban.
+-
+-- [Stellar ecosystem resources](https://github.com/stellar/ecosystem-resources)
+-- [Soroban examples](https://github.com/stellar/soroban-examples)
+-- [OpenZeppelin Relayer guide for Stellar](https://docs.openzeppelin.com/relayer/1.4.x/guides/stellar-x402-facilitator-guide)
+-
+-(Keep this list curated and remove outdated or dead links periodically.)
+-
+-## Stellaro Testnet Deployment
+-
+-- Network: Stellar Testnet (`Test SDF Network ; September 2015`) — release `20261231T070029Z`, 19/19 contracts.
+-- Deployer: `GDCYFDDGS3RKXCBVU4S3K7XPI3KNRSTV4F2YFJ7YN7DFKRMLP4MSAPX4`
+-- Manifest: [contracts/deployments/testnet-latest.json](contracts/deployments/testnet-latest.json)
+-- Registry: [docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.md](docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.md)
+-- Evidence: [docs/INSTAWARDS_EVIDENCE.md](docs/INSTAWARDS_EVIDENCE.md)
+-- Stellar Expert (Testnet): [stellar.expert/explorer/testnet](https://stellar.expert/explorer/testnet)
+-  - stablecoin: [CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP](https://stellar.expert/explorer/testnet/contract/CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP)
+-  - loans_pool: [CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT](https://stellar.expert/explorer/testnet/contract/CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT)
+-  - vc_registry: [CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI](https://stellar.expert/explorer/testnet/contract/CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI)
+-  - risklock: [CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW](https://stellar.expert/explorer/testnet/contract/CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW)
+diff --git a/README.md b/README.md
+index 77ef7cc..1a94b83 100644
+--- a/README.md
++++ b/README.md
+@@ -12,7 +12,7 @@
+ - **Active network:** **Stellar Testnet only** (`Test SDF Network ; September 2015`).
+ - **Deployment scope:** All 19 smart contracts were deployed to Stellar Testnet in release `20261231T070029Z`; all active operations are Testnet-only.
+ - **Security notice:** Automated checks and unit tests do **not** replace an independent third-party smart contract audit. External audit is a mandatory gate before any production network release.
+-- **Credit & Risk logic:** Deterministic on-chain rules inside Soroban contracts. External autonomous AI agents are deprecated and blocked from critical financial decision paths.
++- **Credit & Risk logic:** Deterministic on-chain rules inside Soroban contracts. External autonomous AI agents have been completely removed from the repository and architecture.
+ - **External rails (PIX / KYC / Cards):** Configured in `stub` or `disabled` mode for local and Testnet execution (zero paid API cost).
+ 
+ ## Architecture Overview
+@@ -56,13 +56,20 @@ python3 scripts/check-docs-bilingual.py
+ - **Registry with explorer links and hashes:** [`docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.md`](./docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.md)
+ - **Result:** 19/19 contracts deployed
+ 
++### Core Instawards Scope (4 Contracts)
++
++| Contract Module | Instawards Role | Contract ID | Stellar Expert (Testnet) | WASM SHA-256 |
++| :--- | :--- | :--- | :--- | :--- |
++| `vc_registry` | Deliverable 1 & 3 — On-chain VC hash gate | `CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI) | `7cf0bad0936e1996ffd3b29c1edcb2ff4cd35e35b213781a3beef2ab68f8aef0` |
++| `stablecoin` | Deliverable 2 — STLT-BRL guarded mint/burn | `CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP) | `b9ead7298b3b7c2542e913848967506d371f7b09fa4e2d434c38b2c6f1382f45` |
++| `loans_pool` | Deliverable 3 — Deterministic on-chain credit | `CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT) | `4a417385b4478a94d4e4f88561e409c13e31ef12398f68e7ba10e13a9bcf2145` |
++| `risklock` | Core support — Risk lock guard | `CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW) | `f5c6ff9a44bfb5449fd8fe1a78b44675f8e5da25c2d950eb9f09c1564b7e538a` |
++
++### Extended Architecture Modules (15 Experimental Testnet Contracts — Out of Instawards Scope)
++
+ | Contract Module | Contract ID | Stellar Expert (Testnet) | WASM SHA-256 |
+ | :--- | :--- | :--- | :--- |
+-| `vc_registry` | `CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI) | `7cf0bad0936e1996ffd3b29c1edcb2ff4cd35e35b213781a3beef2ab68f8aef0` |
+-| `risklock` | `CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW) | `f5c6ff9a44bfb5449fd8fe1a78b44675f8e5da25c2d950eb9f09c1564b7e538a` |
+-| `stablecoin` | `CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP) | `b9ead7298b3b7c2542e913848967506d371f7b09fa4e2d434c38b2c6f1382f45` |
+ | `zk_verifier` | `CC6JUV6G6NBRKUKW2HG5FL2ENIZYFOKZVC763STQQM2TGLQGPSTHFEMC` | [Testnet](https://stellar.expert/explorer/testnet/contract/CC6JUV6G6NBRKUKW2HG5FL2ENIZYFOKZVC763STQQM2TGLQGPSTHFEMC) | `dbfbf66e9486dc5ffac995d675fb2d1e7c36721bb770d3ca8460405bb0b17c57` |
+-| `loans_pool` | `CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT) | `4a417385b4478a94d4e4f88561e409c13e31ef12398f68e7ba10e13a9bcf2145` |
+ | `portfolio` | `CCHF3GZJIRKPHCE2UXWRB6SX4J3TNRUT4YBBPQZARIR7JGDRYOAKJ5RI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCHF3GZJIRKPHCE2UXWRB6SX4J3TNRUT4YBBPQZARIR7JGDRYOAKJ5RI) | `603d9499a568f45b62bbd2cada9afd073ce98837ef95b830cfcdc9b5c35cbb42` |
+ | `governance` | `CBCKGKXKET7VWKV73KBSLBSDM4SCTRWOYCBIOPV6CN5YKDEC5LLAUF57` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBCKGKXKET7VWKV73KBSLBSDM4SCTRWOYCBIOPV6CN5YKDEC5LLAUF57) | `6eef3fa6f9edb0c603f8ee802fb13c2f5177ddb3aa02ab3793616296fa7ff32e` |
+ | `batch_executor` | `CBFMWJFX3TFTH25F7IRLOCGEIJONF2U7TFIS7X3W4ZMUN7XQDWRIZRRX` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBFMWJFX3TFTH25F7IRLOCGEIJONF2U7TFIS7X3W4ZMUN7XQDWRIZRRX) | `0f5b701433f64793b8ebe1e8b890256d3a724ced329642134c60d2d41356ce99` |
+@@ -198,7 +205,7 @@ flowchart TD
+   REQ["borrow(amount, collateral_value)"] --> AUTH["borrower.require_auth()"]
+   AUTH --> VC{"has_valid_vc(borrower)?"}
+   VC -- "false" --> REJECT["panics: compliance failed"]
+-  VC -- "true" --> SCORE["zk_verifier.is_creditworthy bonus +1000 bps capped at 9500"]
++  VC -- "true" --> SCORE["Deterministic LTV rules in loans_pool (zk_verifier stub/optional, out of Instawards scope)"]
+   SCORE --> MAX["max_borrow = collateral_value * ltv_bps / 10000"]
+   MAX --> SUM["cur = position(borrower); new_debt = cur + amount"]
+   SUM --> LIMIT{"new_debt <= max_borrow?"}
+@@ -236,7 +243,7 @@ flowchart LR
+   VC --> RWA["rwa_tokenizer · allowlisted RWA"]
+   RWA --> MKT["rwa_marketplace · auctions and bids"]
+   RWA --> VAULT["institutional_vault"]
+-  VC --> ZK["zk_verifier · credit score proofs"]
++  VC --> ZK["zk_verifier · optional Testnet stub (out of Instawards scope)"]
+   ZK --> LOANS["loans_pool"]
+ ```
+ 
+diff --git a/README.pt-BR.md b/README.pt-BR.md
+index 7edb3e0..59c8e21 100644
+--- a/README.pt-BR.md
++++ b/README.pt-BR.md
+@@ -12,7 +12,7 @@
+ - **Rede ativa:** **exclusivamente Stellar Testnet** (`Test SDF Network ; September 2015`).
+ - **Escopo de deploy:** todos os 19 contratos foram implantados na Stellar Testnet na release `20261231T070029Z`; todas as operações ativas são exclusivamente em Testnet.
+ - **Aviso de segurança:** Revisão automatizada e testes unitários **não substituem** auditoria humana independente. Auditoria externa é gate obrigatório antes de qualquer release em rede de produção.
+-- **Lógica de crédito e risco:** Regras determinísticas on-chain nos contratos Soroban. Agentes externos de IA autônomos foram removidos do caminho crítico financeiro.
++- **Lógica de crédito e risco:** Regras determinísticas on-chain nos contratos Soroban. Agentes externos de IA autônomos foram completamente removidos do repositório e da arquitetura.
+ - **Integrações externas (PIX / KYC / Cartões):** Configuradas em modo `stub` ou `disabled` para execução local e Testnet (custo zero de API).
+ 
+ ## Visão Geral da Arquitetura
+@@ -56,13 +56,20 @@ python3 scripts/check-docs-bilingual.py
+ - **Registro com links do explorer e hashes:** [`docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.pt-BR.md`](./docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.pt-BR.md)
+ - **Resultado:** 19/19 contratos implantados
+ 
++### Contratos Core do Instawards (4 Contratos)
++
++| Módulo do Contrato | Papel no Instawards | Contract ID | Stellar Expert (Testnet) | WASM SHA-256 |
++| :--- | :--- | :--- | :--- | :--- |
++| `vc_registry` | Entregável 1 e 3 — Gate on-chain de hash de VC | `CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI) | `7cf0bad0936e1996ffd3b29c1edcb2ff4cd35e35b213781a3beef2ab68f8aef0` |
++| `stablecoin` | Entregável 2 — Mint/burn protegido de STLT-BRL | `CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP) | `b9ead7298b3b7c2542e913848967506d371f7b09fa4e2d434c38b2c6f1382f45` |
++| `loans_pool` | Entregável 3 — Crédito determinístico on-chain | `CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT) | `4a417385b4478a94d4e4f88561e409c13e31ef12398f68e7ba10e13a9bcf2145` |
++| `risklock` | Apoio Core — Trava de risco | `CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW) | `f5c6ff9a44bfb5449fd8fe1a78b44675f8e5da25c2d950eb9f09c1564b7e538a` |
++
++### Módulos Estendidos de Arquitetura (15 Contratos Experimentais de Testnet — Fora do Escopo do Instawards)
++
+ | Módulo do Contrato | Contract ID | Stellar Expert (Testnet) | WASM SHA-256 |
+ | :--- | :--- | :--- | :--- |
+-| `vc_registry` | `CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAH5MOFVSL7JQD7H3HIPDWNLK4T73WQQJXE4ZFBCTE37UN3S6YNU62GI) | `7cf0bad0936e1996ffd3b29c1edcb2ff4cd35e35b213781a3beef2ab68f8aef0` |
+-| `risklock` | `CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW` | [Testnet](https://stellar.expert/explorer/testnet/contract/CAFOZBOXKZP4MGS2OXPRFTKQZA4EKYOTW3SGZSRDIE6TJYO6TBNONQOW) | `f5c6ff9a44bfb5449fd8fe1a78b44675f8e5da25c2d950eb9f09c1564b7e538a` |
+-| `stablecoin` | `CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBJXVDYXK3RXSVJXD6VSTD5COQDYWJWRZBT44KGVU7GZMGYMPI2NDTHP) | `b9ead7298b3b7c2542e913848967506d371f7b09fa4e2d434c38b2c6f1382f45` |
+ | `zk_verifier` | `CC6JUV6G6NBRKUKW2HG5FL2ENIZYFOKZVC763STQQM2TGLQGPSTHFEMC` | [Testnet](https://stellar.expert/explorer/testnet/contract/CC6JUV6G6NBRKUKW2HG5FL2ENIZYFOKZVC763STQQM2TGLQGPSTHFEMC) | `dbfbf66e9486dc5ffac995d675fb2d1e7c36721bb770d3ca8460405bb0b17c57` |
+-| `loans_pool` | `CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCYSWJAADYFZ2NBJS7QG6WZQ7TSAWNF4ISPVJYGWOQTT3E5DZARXSYVT) | `4a417385b4478a94d4e4f88561e409c13e31ef12398f68e7ba10e13a9bcf2145` |
+ | `portfolio` | `CCHF3GZJIRKPHCE2UXWRB6SX4J3TNRUT4YBBPQZARIR7JGDRYOAKJ5RI` | [Testnet](https://stellar.expert/explorer/testnet/contract/CCHF3GZJIRKPHCE2UXWRB6SX4J3TNRUT4YBBPQZARIR7JGDRYOAKJ5RI) | `603d9499a568f45b62bbd2cada9afd073ce98837ef95b830cfcdc9b5c35cbb42` |
+ | `governance` | `CBCKGKXKET7VWKV73KBSLBSDM4SCTRWOYCBIOPV6CN5YKDEC5LLAUF57` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBCKGKXKET7VWKV73KBSLBSDM4SCTRWOYCBIOPV6CN5YKDEC5LLAUF57) | `6eef3fa6f9edb0c603f8ee802fb13c2f5177ddb3aa02ab3793616296fa7ff32e` |
+ | `batch_executor` | `CBFMWJFX3TFTH25F7IRLOCGEIJONF2U7TFIS7X3W4ZMUN7XQDWRIZRRX` | [Testnet](https://stellar.expert/explorer/testnet/contract/CBFMWJFX3TFTH25F7IRLOCGEIJONF2U7TFIS7X3W4ZMUN7XQDWRIZRRX) | `0f5b701433f64793b8ebe1e8b890256d3a724ced329642134c60d2d41356ce99` |
+@@ -198,7 +205,7 @@ flowchart TD
+   REQ["borrow(amount, collateral_value)"] --> AUTH["borrower.require_auth()"]
+   AUTH --> VC{"has_valid_vc(borrower)?"}
+   VC -- "false" --> REJECT["panic: compliance failed"]
+-  VC -- "true" --> SCORE["zk_verifier.is_creditworthy bônus +1000 bps limitado a 9500"]
++  VC -- "true" --> SCORE["Regras determinísticas de LTV no loans_pool (zk_verifier stub/opcional, fora do Instawards)"]
+   SCORE --> MAX["max_borrow = collateral_value * ltv_bps / 10000"]
+   MAX --> SUM["cur = position(borrower); new_debt = cur + amount"]
+   SUM --> LIMIT{"new_debt <= max_borrow?"}
+@@ -236,7 +243,7 @@ flowchart LR
+   VC --> RWA["rwa_tokenizer · RWA com allowlist"]
+   RWA --> MKT["rwa_marketplace · leilões e lances"]
+   RWA --> VAULT["institutional_vault"]
+-  VC --> ZK["zk_verifier · provas de score de crédito"]
++  VC --> ZK["zk_verifier · stub opcional de Testnet (fora do escopo do Instawards)"]
+   ZK --> LOANS["loans_pool"]
+ ```
+ 
+diff --git a/agents/API.md b/agents/API.md
+deleted file mode 100644
+index 3c8855b..0000000
+--- a/agents/API.md
++++ /dev/null
+@@ -1,34 +0,0 @@
+-# Agents API Reference
+-
+-## Purpose
+-
+-This reference describes the public and internal API surface used by Stellaro agents.
+-
+-## Endpoint Categories
+-
+-- Health and status endpoints
+-- Event ingestion endpoints
+-- Decision output endpoints
+-- Administrative control endpoints
+-
+-## Request Requirements
+-
+-- Authenticated requests for all non-public endpoints
+-- Structured payload validation
+-- Correlation ID support for tracing
+-
+-## Response Standards
+-
+-- Deterministic status codes
+-- Structured JSON error envelopes
+-- Machine-readable error codes
+-
+-## Security
+-
+-- Role-based permission checks
+-- Rate limiting and abuse controls
+-- No secret exposure in responses or logs
+-
+-## Versioning
+-
+-Breaking changes require version increment and migration notes.
+diff --git a/agents/Dockerfile b/agents/Dockerfile
+deleted file mode 100644
+index 3668093..0000000
+--- a/agents/Dockerfile
++++ /dev/null
+@@ -1,28 +0,0 @@
+-# Dockerfile para os Agentes Python (Agent Framework)
+-FROM python:3.11-slim
+-
+-WORKDIR /app
+-
+-# Instalar dependências do sistema
+-RUN apt-get update && apt-get install -y --no-install-recommends \
+-    build-essential \
+-    && rm -rf /var/lib/apt/lists/*
+-
+-# Copiar arquivos de dependências
+-COPY requirements.txt .
+-
+-# Instalar dependências Python (Microsoft Agent Framework requer --pre)
+-RUN pip install --no-cache-dir -r requirements.txt --pre
+-
+-# Copiar código fonte
+-COPY . .
+-
+-# Variáveis de ambiente padrão
+-ENV BACKEND_URL=http://stellaro-backend-service:3001
+-ENV REDIS_URL=redis://stellaro-redis:6379
+-
+-# Expor porta se houver API server (api_server.py)
+-EXPOSE 8000
+-
+-# Comando para rodar o orquestrador por padrão
+-CMD ["python", "orchestrator.py"]
+diff --git a/agents/README.md b/agents/README.md
+deleted file mode 100644
+index 493682a..0000000
+--- a/agents/README.md
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# Agents Overview
+-
+-## Purpose
+-
+-This folder contains autonomous agents used for risk, notifications, analytics and other operational automation.
+-
+-## Getting Started
+-
+-- Agents expose HTTP endpoints and consume event streams.
+-- Configure environment variables in `.env` for local development.
+-- Use the agents' API docs for integration points.
+-
+-## Running Locally
+-
+-1. Install dependencies in the `agents` folder.
+-2. Configure `NEXT_PUBLIC_API_URL` and authentication variables.
+-3. Run `python api_server.py` or the dev entrypoint documented per-agent.
+-
+-## Security
+-
+-Agents must never expose secrets in logs and all privileged actions must be approved by a backend policy gate.
+diff --git a/agents/__pycache__/compliance_bot.cpython-312.pyc b/agents/__pycache__/compliance_bot.cpython-312.pyc
+deleted file mode 100644
+index ca7f3bff94d3f93665a5f6eb28aecf7955fb4027..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 8770
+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
+
+diff --git a/agents/__pycache__/stellaro_agent.cpython-312.pyc b/agents/__pycache__/stellaro_agent.cpython-312.pyc
+deleted file mode 100644
+index 1b95edf3f0155f0372fa8df8bf986cc1f070d918..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 6974
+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
+PUSWnXZh4GItF!h$*0sxO
+
+diff --git a/agents/__pycache__/treasury_manager.cpython-312.pyc b/agents/__pycache__/treasury_manager.cpython-312.pyc
+deleted file mode 100644
+index 05bdd468223c78b12d2dfa469a536f677816ab9e..0000000000000000000000000000000000000000
+GIT binary patch
+literal 0
+HcmV?d00001
+
+literal 8210
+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
+
+diff --git a/agents/api_server.py b/agents/api_server.py
+deleted file mode 100644
+index 6ca2074..0000000
+--- a/agents/api_server.py
++++ /dev/null
+@@ -1,272 +0,0 @@
+-"""
+-FastAPI server for Stellaro Multi-Agent System
+-Exposes orchestrator endpoints for backend integration
+-"""
+-from fastapi import FastAPI, HTTPException
+-from pydantic import BaseModel
+-from typing import Optional, Dict, Any
+-import uvicorn
+-from orchestrator import StellaroAgentOrchestrator
+-
+-app = FastAPI(title="Stellaro Multi-Agent API", version="1.0.0")
+-orchestrator = StellaroAgentOrchestrator()
+-
+-
+-# ============================================
+-# Request/Response Models
+-# ============================================
+-
+-class AgentActionRequest(BaseModel):
+-    agent: str  # 'stellaro', 'treasury_manager', 'compliance_bot'
+-    action: str
+-    payload: Dict[str, Any]
+-
+-
+-class WorkflowRequest(BaseModel):
+-    workflow: str  # 'safe_optimization', 'transaction_compliance', 'monitor_mitigate'
+-    payload: Dict[str, Any]
+-
+-
+-class HealthResponse(BaseModel):
+-    status: str
+-    version: str
+-    agents: Dict[str, str]
+-
+-
+-# ============================================
+-# Health & Status Endpoints
+-# ============================================
+-
+-@app.get("/health", response_model=HealthResponse)
+-async def health_check():
+-    """Health check endpoint"""
+-    return {
+-        "status": "healthy",
+-        "version": "1.0.0",
+-        "agents": {
+-            "stellaro": "active",
+-            "treasury_manager": "active",
+-            "compliance_bot": "active",
+-        },
+-    }
+-
+-
+-@app.get("/")
+-async def root():
+-    return {
+-        "service": "Stellaro Multi-Agent API",
+-        "version": "1.0.0",
+-        "docs": "/docs",
+-    }
+-
+-
+-# ============================================
+-# Agent Action Endpoints
+-# ============================================
+-
+-@app.post("/agent/action")
+-async def trigger_agent_action(request: AgentActionRequest):
+-    """
+-    Trigger a specific agent action
+-    
+-    Examples:
+-    - agent: 'stellaro', action: 'analyze_risk'
+-    - agent: 'treasury_manager', action: 'optimize_yield'
+-    - agent: 'compliance_bot', action: 'check_compliance'
+-    """
+-    try:
+-        agent = request.agent.lower()
+-        action = request.action
+-        payload = request.payload
+-        
+-        if agent == "stellaro":
+-            if action == "analyze_risk":
+-                result = await orchestrator.stellaro.analyze_portfolio_risk(
+-                    payload.get("user_address", "")
+-                )
+-            elif action == "execute_mitigation":
+-                result = await orchestrator.stellaro.execute_risk_mitigation(
+-                    payload.get("user_address", ""),
+-                    payload.get("action_type", "")
+-                )
+-            else:
+-                raise HTTPException(
+-                    status_code=400, detail=f"Unknown action '{action}' for agent '{agent}'"
+-                )
+-        
+-        elif agent == "treasury_manager":
+-            if action == "optimize_yield":
+-                result = await orchestrator.treasury_manager.optimize_treasury_yield(
+-                    payload.get("treasury_address", "")
+-                )
+-            elif action == "auto_compound":
+-                result = await orchestrator.treasury_manager.auto_compound_yields(
+-                    payload.get("treasury_address", "")
+-                )
+-            else:
+-                raise HTTPException(
+-                    status_code=400, detail=f"Unknown action '{action}' for agent '{agent}'"
+-                )
+-        
+-        elif agent == "compliance_bot":
+-            if action == "check_compliance":
+-                result = await orchestrator.compliance_bot.check_transaction_compliance(
+-                    payload.get("user_address", ""),
+-                    payload.get("amount_usd", 0),
+-                    payload.get("asset", ""),
+-                    payload.get("destination")
+-                )
+-            elif action == "monitor_aml":
+-                result = await orchestrator.compliance_bot.monitor_aml_patterns(
+-                    payload.get("user_address", "")
+-                )
+-            else:
+-                raise HTTPException(
+-                    status_code=400, detail=f"Unknown action '{action}' for agent '{agent}'"
+-                )
+-        
+-        else:
+-            raise HTTPException(
+-                status_code=400, detail=f"Unknown agent '{agent}'"
+-            )
+-        
+-        return {
+-            "success": True,
+-            "agent": agent,
+-            "action": action,
+-            "result": result,
+-        }
+-    
+-    except Exception as e:
+-        raise HTTPException(status_code=500, detail=str(e))
+-
+-
+-# ============================================
+-# Workflow Orchestration Endpoints
+-# ============================================
+-
+-@app.post("/orchestrate/workflow")
+-async def orchestrate_workflow(request: WorkflowRequest):
+-    """
+-    Execute complex multi-agent workflows
+-    
+-    Workflows:
+-    - 'safe_optimization': Compliance → Risk → Yield optimization
+-    - 'transaction_compliance': Compliance gate → Execute → Risk monitoring
+-    - 'monitor_mitigate': Concurrent risk & AML monitoring → Auto-mitigation
+-    """
+-    try:
+-        workflow = request.workflow.lower()
+-        payload = request.payload
+-        
+-        if workflow == "safe_optimization":
+-            treasury_address = payload.get("treasury_address")
+-            if not treasury_address:
+-                raise HTTPException(
+-                    status_code=400, detail="treasury_address required for safe_optimization"
+-                )
+-            
+-            result = await orchestrator.execute_safe_treasury_optimization(treasury_address)
+-        
+-        elif workflow == "transaction_compliance":
+-            user_address = payload.get("user_address")
+-            amount_usd = payload.get("amount_usd")
+-            asset = payload.get("asset")
+-            
+-            if not all([user_address, amount_usd, asset]):
+-                raise HTTPException(
+-                    status_code=400,
+-                    detail="user_address, amount_usd, asset required for transaction_compliance",
+-                )
+-            
+-            result = await orchestrator.execute_transaction_with_compliance(
+-                user_address,
+-                amount_usd,
+-                asset,
+-                payload.get("destination")
+-            )
+-        
+-        elif workflow == "monitor_mitigate":
+-            user_address = payload.get("user_address")
+-            if not user_address:
+-                raise HTTPException(
+-                    status_code=400, detail="user_address required for monitor_mitigate"
+-                )
+-            
+-            result = await orchestrator.monitor_and_mitigate_risks(user_address)
+-        
+-        else:
+-            raise HTTPException(
+-                status_code=400, detail=f"Unknown workflow '{workflow}'"
+-            )
+-        
+-        return {
+-            "success": True,
+-            "workflow": workflow,
+-            "result": result,
+-        }
+-    
+-    except HTTPException:
+-        raise
+-    except Exception as e:
+-        raise HTTPException(status_code=500, detail=str(e))
+-
+-
+-# ============================================
+-# Direct Orchestrator Endpoints (Convenience)
+-# ============================================
+-
+-@app.post("/treasury/optimize")
+-async def optimize_treasury(treasury_address: str):
+-    """Quick endpoint for treasury optimization"""
+-    result = await orchestrator.execute_safe_treasury_optimization(treasury_address)
+-    return result
+-
+-
+-@app.post("/transaction/check")
+-async def check_transaction(
+-    user_address: str,
+-    amount_usd: float,
+-    asset: str,
+-    destination: Optional[str] = None
+-):
+-    """Quick endpoint for transaction compliance check"""
+-    result = await orchestrator.execute_transaction_with_compliance(
+-        user_address, amount_usd, asset, destination
+-    )
+-    return result
+-
+-
+-@app.post("/risk/monitor")
+-async def monitor_risks(user_address: str):
+-    """Quick endpoint for risk monitoring and mitigation"""
+-    result = await orchestrator.monitor_and_mitigate_risks(user_address)
+-    return result
+-
+-
+-# ============================================
+-# Server Startup
+-# ============================================
+-
+-if __name__ == "__main__":
+-    import os
+-    
+-    host = os.getenv("API_HOST", "0.0.0.0")
+-    port = int(os.getenv("API_PORT", "8000"))
+-    
+-    print(f"""
+-    🚀 Stellaro Multi-Agent API Server
+-    ===================================
+-    Host: {host}
+-    Port: {port}
+-    Docs: http://{host}:{port}/docs
+-    
+-    Available Agents:
+-    - Stellaro (Risk Analysis & Mitigation)
+-    - Treasury Manager (Yield Optimization)
+-    - Compliance Bot (AML/KYC Checks)
+-    
+-    Ready to serve! 🌟
+-    """)
+-    
+-    uvicorn.run(app, host=host, port=port, log_level="info")
+diff --git a/agents/compliance_bot.py b/agents/compliance_bot.py
+deleted file mode 100644
+index a7115ff..0000000
+--- a/agents/compliance_bot.py
++++ /dev/null
+@@ -1,191 +0,0 @@
+-"""
+-ComplianceBot Agent - KYC/AML Monitoring & Regulatory Compliance
+-Monitors transactions for suspicious activity, enforces compliance rules
+-"""
+-import os
+-import httpx
+-from typing import Dict, Any, List
+-from datetime import datetime, timedelta
+-from dotenv import load_dotenv
+-
+-load_dotenv()
+-
+-class ComplianceBotAgent:
+-    def __init__(self):
+-        self.backend_url = os.getenv("BACKEND_URL", "http://localhost:3000")
+-        self.max_daily_volume = 100_000  # $100k daily limit
+-        self.max_single_tx = 50_000  # $50k single transaction limit
+-        self.suspicious_countries = ["XX", "YY"]  # Blocked jurisdictions
+-        
+-    async def check_transaction_compliance(
+-        self, 
+-        user_address: str, 
+-        amount_usd: float, 
+-        asset: str,
+-        destination: str = None
+-    ) -> Dict[str, Any]:
+-        """Verifica compliance de uma transação"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            violations = []
+-            risk_score = 0
+-            
+-            # Check single transaction limit
+-            if amount_usd > self.max_single_tx:
+-                violations.append({
+-                    "type": "SINGLE_TX_LIMIT_EXCEEDED",
+-                    "limit": self.max_single_tx,
+-                    "amount": amount_usd,
+-                    "severity": "HIGH"
+-                })
+-                risk_score += 50
+-            
+-            # Check daily volume limit
+-            daily_volume = await self._get_daily_volume(user_address)
+-            if daily_volume + amount_usd > self.max_daily_volume:
+-                violations.append({
+-                    "type": "DAILY_VOLUME_LIMIT_EXCEEDED",
+-                    "limit": self.max_daily_volume,
+-                    "current_volume": daily_volume,
+-                    "attempted_amount": amount_usd,
+-                    "severity": "CRITICAL"
+-                })
+-                risk_score += 80
+-            
+-            # Check user KYC status (backend atual não expõe kyc-status; aplicar defaults seguros)
+-            try:
+-                kyc_resp = await client.get(
+-                    f"{self.backend_url}/compliance/kyc-status/{user_address}"
+-                )
+-                if kyc_resp.status_code == 200:
+-                    kyc_data = kyc_resp.json()
+-                    kyc_level = kyc_data.get("level", 2)  # default 2
+-                    if kyc_level < 2 and amount_usd > 10_000:
+-                        violations.append({
+-                            "type": "INSUFFICIENT_KYC_LEVEL",
+-                            "required_level": 2,
+-                            "current_level": kyc_level,
+-                            "amount": amount_usd,
+-                            "severity": "HIGH"
+-                        })
+-                        risk_score += 70
+-                    country = kyc_data.get("country")
+-                    if country in self.suspicious_countries:
+-                        violations.append({
+-                            "type": "BLOCKED_JURISDICTION",
+-                            "country": country,
+-                            "severity": "CRITICAL"
+-                        })
+-                        risk_score += 100
+-            except httpx.HTTPError:
+-                # Sem endpoint, assumir KYC nível 2 como default para dev
+-                pass
+-            
+-            # Pattern analysis (velocity check)
+-            velocity_risk = await self._check_transaction_velocity(user_address)
+-            if velocity_risk > 0.7:
+-                violations.append({
+-                    "type": "HIGH_TRANSACTION_VELOCITY",
+-                    "velocity_score": velocity_risk,
+-                    "severity": "MEDIUM"
+-                })
+-                risk_score += 30
+-            
+-            approved = len(violations) == 0 or risk_score < 50
+-            
+-            return {
+-                "user_address": user_address,
+-                "amount_usd": amount_usd,
+-                "asset": asset,
+-                "approved": approved,
+-                "risk_score": min(risk_score, 100),
+-                "violations": violations,
+-                "action": "APPROVE" if approved else "BLOCK",
+-                "timestamp": datetime.utcnow().isoformat()
+-            }
+-    
+-    async def monitor_aml_patterns(self, user_address: str) -> Dict[str, Any]:
+-        """Monitora padrões suspeitos de lavagem de dinheiro"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            # Get transaction history (tolerante a falhas)
+-            try:
+-                history_resp = await client.get(
+-                    f"{self.backend_url}/memory/history/{user_address}?limit=100"
+-                )
+-                if history_resp.status_code != 200:
+-                    return {
+-                        "user_address": user_address,
+-                        "patterns_detected": 0,
+-                        "patterns": [],
+-                        "recommendation": "No history available. Continue monitoring.",
+-                    }
+-                transactions = history_resp.json().get("events", [])
+-            except httpx.HTTPError:
+-                return {
+-                    "user_address": user_address,
+-                    "patterns_detected": 0,
+-                    "patterns": [],
+-                    "recommendation": "No history available (network error). Continue monitoring.",
+-                }
+-            
+-            # AML pattern detection
+-            patterns = []
+-            
+-            # Structuring detection (breaking large amounts into smaller ones)
+-            small_txs = [tx for tx in transactions if 9_000 < tx.get("amount", 0) < 10_000]
+-            if len(small_txs) > 5:
+-                patterns.append({
+-                    "type": "STRUCTURING",
+-                    "description": "Multiple transactions just below reporting threshold",
+-                    "count": len(small_txs),
+-                    "severity": "HIGH"
+-                })
+-            
+-            # Rapid movement (layering)
+-            rapid_txs = [tx for tx in transactions if 
+-                         (datetime.utcnow() - datetime.fromisoformat(tx.get("timestamp", "2000-01-01"))).seconds < 3600]
+-            if len(rapid_txs) > 10:
+-                patterns.append({
+-                    "type": "RAPID_MOVEMENT",
+-                    "description": "Unusual high-frequency transactions (layering)",
+-                    "count": len(rapid_txs),
+-                    "severity": "MEDIUM"
+-                })
+-            
+-            # Round amount transactions (common in money laundering)
+-            round_txs = [tx for tx in transactions if tx.get("amount", 0) % 1000 == 0]
+-            if len(round_txs) > 8:
+-                patterns.append({
+-                    "type": "ROUND_AMOUNTS",
+-                    "description": "Frequent round-number transactions",
+-                    "count": len(round_txs),
+-                    "severity": "LOW"
+-                })
+-            
+-            return {
+-                "user_address": user_address,
+-                "patterns_detected": len(patterns),
+-                "patterns": patterns,
+-                "recommendation": self._generate_aml_recommendation(patterns)
+-            }
+-    
+-    async def _get_daily_volume(self, user_address: str) -> float:
+-        """Calcula volume de transações das últimas 24h"""
+-        # Stub: In production, query actual transaction history
+-        return 0.0
+-    
+-    async def _check_transaction_velocity(self, user_address: str) -> float:
+-        """Calcula score de velocidade de transações (0-1)"""
+-        # Stub: In production, analyze transaction frequency patterns
+-        return 0.0
+-    
+-    def _generate_aml_recommendation(self, patterns: List[Dict]) -> str:
+-        """Gera recomendação baseada em padrões AML"""
+-        if not patterns:
+-            return "No suspicious patterns detected. Continue monitoring."
+-        
+-        high_severity = sum(1 for p in patterns if p["severity"] == "HIGH")
+-        
+-        if high_severity > 0:
+-            return f"ALERT: {high_severity} high-severity AML pattern(s) detected. Escalate to compliance team."
+-        else:
+-            return f"INFO: {len(patterns)} low/medium pattern(s) detected. Monitor closely."
+diff --git a/agents/orchestrator.py b/agents/orchestrator.py
+deleted file mode 100644
+index b550215..0000000
+--- a/agents/orchestrator.py
++++ /dev/null
+@@ -1,201 +0,0 @@
+-"""
+-Multi-Agent Orchestrator - Coordinates Stellaro (risk), TreasuryManager, ComplianceBot
+-Uses sequential workflow for complex DeFi operations with compliance checks
+-"""
+-import asyncio
+-from typing import Dict, Any
+-from stellaro_agent import StellaroAgent
+-from treasury_manager import TreasuryManagerAgent
+-from compliance_bot import ComplianceBotAgent
+-
+-class StellaroAgentOrchestrator:
+-    def __init__(self):
+-        self.stellaro = StellaroAgent()
+-        self.treasury_manager = TreasuryManagerAgent()
+-        self.compliance_bot = ComplianceBotAgent()
+-    
+-    async def execute_safe_treasury_optimization(self, treasury_address: str) -> Dict[str, Any]:
+-        """
+-        Sequential workflow: 
+-        1. ComplianceBot verifies treasury address
+-        2. Stellaro analyzes portfolio risks
+-        3. TreasuryManager optimizes yields (only if risks are acceptable)
+-        """
+-        print(f"🚀 Starting safe treasury optimization for {treasury_address}...")
+-        
+-        # Step 1: Compliance check (stub - in production would verify address whitelist)
+-        print("📋 Step 1: Compliance verification...")
+-        compliance_check = {
+-            "approved": True,  # Stub
+-            "message": "Treasury address verified"
+-        }
+-        
+-        if not compliance_check["approved"]:
+-            return {
+-                "success": False,
+-                "stage": "compliance",
+-                "error": "Treasury address failed compliance check"
+-            }
+-        
+-        # Step 2: Risk analysis
+-        print("🛡️ Step 2: Risk analysis...")
+-        risk_analysis = await self.stellaro.analyze_portfolio_risk(treasury_address)
+-        
+-        critical_risks = sum(1 for r in risk_analysis.get("risks", []) if r["severity"] == "CRITICAL")
+-        if critical_risks > 0:
+-            return {
+-                "success": False,
+-                "stage": "risk_analysis",
+-                "error": f"{critical_risks} critical risk(s) detected. Optimization aborted.",
+-                "risk_details": risk_analysis
+-            }
+-        
+-        # Step 3: Yield optimization (only if safe)
+-        print("💰 Step 3: Yield optimization...")
+-        optimization_result = await self.treasury_manager.optimize_treasury_yield(treasury_address)
+-        
+-        # Step 4: Auto-compound (if optimization succeeded)
+-        print("🔄 Step 4: Auto-compounding...")
+-        compound_result = await self.treasury_manager.auto_compound_yields(treasury_address)
+-        
+-        return {
+-            "success": True,
+-            "treasury_address": treasury_address,
+-            "compliance": compliance_check,
+-            "risk_analysis": risk_analysis,
+-            "optimization": optimization_result,
+-            "auto_compound": compound_result,
+-            "summary": {
+-                "total_gain_potential": optimization_result.get("estimated_annual_gain", 0),
+-                "compounds_executed": compound_result.get("compounds_executed", 0),
+-                "total_compounded": compound_result.get("total_compounded_usd", 0)
+-            }
+-        }
+-    
+-    async def execute_transaction_with_compliance(
+-        self, 
+-        user_address: str, 
+-        amount_usd: float, 
+-        asset: str,
+-        destination: str = None
+-    ) -> Dict[str, Any]:
+-        """
+-        Sequential workflow with compliance gate:
+-        1. ComplianceBot validates transaction
+-        2. If approved, execute transaction
+-        3. Stellaro monitors post-transaction portfolio
+-        """
+-        print(f"🔍 Checking compliance for {user_address} transaction...")
+-        
+-        # Step 1: Compliance check
+-        compliance_result = await self.compliance_bot.check_transaction_compliance(
+-            user_address, amount_usd, asset, destination
+-        )
+-        
+-        if not compliance_result["approved"]:
+-            return {
+-                "success": False,
+-                "stage": "compliance",
+-                "action": "BLOCKED",
+-                "reason": "Transaction failed compliance checks",
+-                "details": compliance_result
+-            }
+-        
+-        # Step 2: Execute transaction (stub - in production would call actual contract)
+-        print(f"✅ Compliance passed. Executing transaction...")
+-        transaction_result = {
+-            "transaction_hash": "0xABCD1234...",  # Stub
+-            "status": "SUCCESS"
+-        }
+-        
+-        # Step 3: Post-transaction risk monitoring
+-        print(f"🛡️ Monitoring post-transaction risks...")
+-        risk_check = await self.stellaro.analyze_portfolio_risk(user_address)
+-        
+-        return {
+-            "success": True,
+-            "compliance": compliance_result,
+-            "transaction": transaction_result,
+-            "post_transaction_risk": risk_check
+-        }
+-    
+-    async def monitor_and_mitigate_risks(self, user_address: str) -> Dict[str, Any]:
+-        """
+-        Concurrent workflow: 
+-        - Stellaro analyzes portfolio risks
+-        - ComplianceBot monitors AML patterns
+-        - If risks detected, TreasuryManager auto-rebalances
+-        """
+-        print(f"⚡ Running concurrent risk monitoring for {user_address}...")
+-        
+-        # Run risk analysis and AML monitoring concurrently
+-        risk_task = self.stellaro.analyze_portfolio_risk(user_address)
+-        aml_task = self.compliance_bot.monitor_aml_patterns(user_address)
+-        
+-        risk_analysis, aml_analysis = await asyncio.gather(risk_task, aml_task)
+-        
+-        # If high risks detected, trigger auto-mitigation
+-        high_risks = sum(1 for r in risk_analysis.get("risks", []) if r["severity"] in ["HIGH", "CRITICAL"])
+-        
+-        mitigation_result = None
+-        if high_risks >= 2:
+-            print(f"⚠️ High risks detected. Triggering auto-rebalancing...")
+-            mitigation_result = await self.stellaro.execute_risk_mitigation(
+-                user_address, "AUTO_REBALANCE"
+-            )
+-        
+-        return {
+-            "user_address": user_address,
+-            "risk_analysis": risk_analysis,
+-            "aml_analysis": aml_analysis,
+-            "mitigation_triggered": mitigation_result is not None,
+-            "mitigation_result": mitigation_result
+-        }
+-
+-
+-# CLI Example
+-async def main():
+-    orchestrator = StellaroAgentOrchestrator()
+-    
+-    # Example 1: Safe treasury optimization
+-    print("\n" + "="*60)
+-    print("EXAMPLE 1: Safe Treasury Optimization")
+-    print("="*60 + "\n")
+-    treasury_result = await orchestrator.execute_safe_treasury_optimization(
+-        "GDXLKEY5TR4IDEVNPQ76LU5O7MBWCZ4LZXMWP2JGQR4FLH3VXQL2SQWY"
+-    )
+-    print("\n✅ Treasury Optimization Result:")
+-    print(f"  Success: {treasury_result['success']}")
+-    if treasury_result['success']:
+-        print(f"  Annual Gain Potential: ${treasury_result['summary']['total_gain_potential']:,.2f}")
+-        print(f"  Compounds Executed: {treasury_result['summary']['compounds_executed']}")
+-    
+-    # Example 2: Transaction with compliance
+-    print("\n" + "="*60)
+-    print("EXAMPLE 2: Transaction with Compliance Check")
+-    print("="*60 + "\n")
+-    tx_result = await orchestrator.execute_transaction_with_compliance(
+-        user_address="GBRPYHIL2CI3KILXWGZ4G7ZJQ7G7JZQF5Q6GQ3GQ3GQ3GQ3GQ3GQ3GQ3",
+-        amount_usd=25_000,
+-        asset="USDC"
+-    )
+-    print(f"\n✅ Transaction Result: {tx_result['success']}")
+-    print(f"  Action: {tx_result.get('action', 'APPROVED')}")
+-    
+-    # Example 3: Concurrent risk monitoring
+-    print("\n" + "="*60)
+-    print("EXAMPLE 3: Concurrent Risk Monitoring")
+-    print("="*60 + "\n")
+-    monitor_result = await orchestrator.monitor_and_mitigate_risks(
+-        "GBRPYHIL2CI3KILXWGZ4G7ZJQ7G7JZQF5Q6GQ3GQ3GQ3GQ3GQ3GQ3GQ3"
+-    )
+-    print(f"\n✅ Monitoring Complete")
+-    risks_detected = monitor_result.get("risk_analysis", {}).get("risks_detected", 0)
+-    aml_patterns = monitor_result.get("aml_analysis", {}).get("patterns_detected", 0)
+-    print(f"  Risks Detected: {risks_detected}")
+-    print(f"  AML Patterns: {aml_patterns}")
+-    print(f"  Mitigation Triggered: {monitor_result.get('mitigation_triggered', False)}")
+-
+-
+-if __name__ == "__main__":
+-    asyncio.run(main())
+diff --git a/agents/requirements.txt b/agents/requirements.txt
+deleted file mode 100644
+index 604d858..0000000
+--- a/agents/requirements.txt
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# Microsoft Agent Framework (PREVIEW - requires --pre flag)
+-agent-framework-azure-ai
+-
+-# Stellar SDK for blockchain interactions
+-stellar-sdk
+-
+-# HTTP requests
+-httpx
+-
+-# Environment variables
+-python-dotenv
+-
+-# Data validation
+-pydantic
+-
+-# FastAPI for HTTP API server
+-fastapi
+-uvicorn[standard]
+diff --git a/agents/stellaro_agent.py b/agents/stellaro_agent.py
+deleted file mode 100644
+index 0e6e562..0000000
+--- a/agents/stellaro_agent.py
++++ /dev/null
+@@ -1,118 +0,0 @@
+-"""
+-Stellaro Agent - DeFi Risk Analysis & Mitigation
+-Monitors price volatility, liquidity risks, smart contract vulnerabilities
+-"""
+-import os
+-import httpx
+-from typing import Dict, Any, List
+-from dotenv import load_dotenv
+-
+-load_dotenv()
+-
+-class StellaroAgent:
+-    def __init__(self):
+-        self.backend_url = os.getenv("BACKEND_URL", "http://localhost:3000")
+-        self.threshold_volatility = 0.15  # 15% price swing
+-        self.threshold_liquidity = 100_000  # $100k min liquidity
+-        
+-    async def analyze_portfolio_risk(self, user_address: str) -> Dict[str, Any]:
+-        """Analisa riscos do portfolio do usuário"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            positions: List[Dict[str, Any]] = []
+-            try:
+-                # Endpoint pode não existir no backend atual; usar fallback vazio
+-                blend_resp = await client.get(
+-                    f"{self.backend_url}/defi/blend/positions/{user_address}"
+-                )
+-                if blend_resp.status_code == 200:
+-                    positions = blend_resp.json()
+-            except httpx.HTTPError:
+-                positions = []
+-            
+-            risks = []
+-            for pos in positions:
+-                asset = pos.get("asset")
+-                value_usd = pos.get("valueUSD", 0)
+-                
+-                # Check price via `/oracles/price` disponível
+-                try:
+-                    oracle_resp = await client.get(
+-                        f"{self.backend_url}/oracles/price",
+-                        params={"asset": asset} if asset else None,
+-                    )
+-                    if oracle_resp.status_code == 200:
+-                        price_data = oracle_resp.json()
+-                        volatility = price_data.get("volatility", 0) or 0
+-                        if volatility > self.threshold_volatility:
+-                            risks.append({
+-                                "type": "HIGH_VOLATILITY",
+-                                "asset": asset,
+-                                "volatility": volatility,
+-                                "position_value": value_usd,
+-                                "severity": "HIGH" if volatility > 0.3 else "MEDIUM"
+-                            })
+-                except httpx.HTTPError:
+-                    pass
+-                
+-                # Check liquidity risk
+-                try:
+-                    pool_resp = await client.get(
+-                        f"{self.backend_url}/defi/blend/optimal-pool/{asset}"
+-                    )
+-                    if pool_resp.status_code == 200:
+-                        pool = pool_resp.json()
+-                        liquidity = pool.get("totalLiquidityUSD", 0)
+-                        if liquidity < self.threshold_liquidity:
+-                            risks.append({
+-                                "type": "LOW_LIQUIDITY",
+-                                "asset": asset,
+-                                "liquidity_usd": liquidity,
+-                                "position_value": value_usd,
+-                                "severity": "CRITICAL" if liquidity < 50_000 else "MEDIUM"
+-                            })
+-                except httpx.HTTPError:
+-                    pass
+-            
+-            return {
+-                "user_address": user_address,
+-                "total_positions": len(positions),
+-                "risks_detected": len(risks),
+-                "risks": risks,
+-                "recommendation": self._generate_recommendation(risks)
+-            }
+-    
+-    def _generate_recommendation(self, risks: List[Dict]) -> str:
+-        """Gera recomendação baseada nos riscos"""
+-        if not risks:
+-            return "Portfolio appears healthy. Continue monitoring."
+-        
+-        critical_count = sum(1 for r in risks if r["severity"] == "CRITICAL")
+-        high_count = sum(1 for r in risks if r["severity"] == "HIGH")
+-        
+-        if critical_count > 0:
+-            return f"URGENT: {critical_count} critical risk(s) detected. Consider immediate rebalancing or partial liquidation."
+-        elif high_count > 2:
+-            return f"WARNING: {high_count} high-severity risks. Recommend diversification and hedging."
+-        else:
+-            return "Moderate risks detected. Monitor closely and consider gradual rebalancing."
+-    
+-    async def execute_risk_mitigation(self, user_address: str, action: str) -> Dict[str, Any]:
+-        """Executa ação de mitigação de risco"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            if action == "AUTO_REBALANCE":
+-                # Trigger auto-rebalance via Blend
+-                try:
+-                    resp = await client.post(
+-                        f"{self.backend_url}/defi/blend/rebalance",
+-                        json={"userAddress": user_address}
+-                    )
+-                    return resp.json() if resp.status_code == 200 else {"error": "Rebalance failed"}
+-                except httpx.HTTPError as e:
+-                    return {"error": f"Rebalance request failed: {str(e)}"}
+-            
+-            elif action == "PARTIAL_LIQUIDATION":
+-                # Implement partial liquidation logic
+-                return {"status": "NOT_IMPLEMENTED", "action": action}
+-            
+-            else:
+-                return {"error": f"Unknown action: {action}"}
+diff --git a/agents/test_integration.sh b/agents/test_integration.sh
+deleted file mode 100755
+index fbc3404..0000000
+--- a/agents/test_integration.sh
++++ /dev/null
+@@ -1,119 +0,0 @@
+-#!/bin/bash
+-
+-# Script para testar integração completa da API de Agents
+-# Execute com: ./test_integration.sh
+-
+-echo "🧪 Stellaro Multi-Agent API - Integration Tests"
+-echo "================================================"
+-echo ""
+-
+-# Cores para output
+-GREEN='\033[0;32m'
+-RED='\033[0;31m'
+-YELLOW='\033[1;33m'
+-NC='\033[0m' # No Color
+-
+-BASE_URL="http://localhost:8000"
+-FAILED=0
+-PASSED=0
+-
+-# Função para testar endpoint
+-test_endpoint() {
+-  local name=$1
+-  local method=$2
+-  local endpoint=$3
+-  local data=$4
+-  
+-  echo -n "Testing ${name}... "
+-  
+-  if [ "$method" = "GET" ]; then
+-    response=$(curl -s -w "\n%{http_code}" "$BASE_URL$endpoint")
+-  else
+-    response=$(curl -s -w "\n%{http_code}" -X POST "$BASE_URL$endpoint" \
+-      -H "Content-Type: application/json" \
+-      -d "$data")
+-  fi
+-  
+-  http_code=$(echo "$response" | tail -n1)
+-  body=$(echo "$response" | head -n-1)
+-  
+-  if [ "$http_code" = "200" ]; then
+-    echo -e "${GREEN}✓ PASSED${NC} (HTTP $http_code)"
+-    ((PASSED++))
+-  else
+-    echo -e "${RED}✗ FAILED${NC} (HTTP $http_code)"
+-    echo "Response: $body"
+-    ((FAILED++))
+-  fi
+-}
+-
+-# Test 1: Health Check
+-echo "1. Health Endpoint"
+-test_endpoint "GET /health" "GET" "/health"
+-echo ""
+-
+-# Test 2: Stellaro Risk Analysis
+-echo "2. Stellaro Agent - Risk Analysis"
+-test_endpoint "POST /agent/action (stellaro)" "POST" "/agent/action" \
+-  '{"agent":"stellaro","action":"analyze_risk","payload":{"user_address":"GCTESTUSER123"}}'
+-echo ""
+-
+-# Test 3: Treasury Manager Optimization
+-echo "3. Treasury Manager - Yield Optimization"
+-test_endpoint "POST /agent/action (treasury)" "POST" "/agent/action" \
+-  '{"agent":"treasury_manager","action":"optimize_yield","payload":{"treasury_address":"GCTREASURY123"}}'
+-echo ""
+-
+-# Test 4: Compliance Bot Check
+-echo "4. Compliance Bot - Transaction Check"
+-test_endpoint "POST /agent/action (compliance)" "POST" "/agent/action" \
+-  '{"agent":"compliance_bot","action":"check_compliance","payload":{"user_address":"GCUSER123","amount_usd":5000,"asset":"USDC"}}'
+-echo ""
+-
+-# Test 5: Safe Optimization Workflow
+-echo "5. Workflow - Safe Optimization"
+-test_endpoint "POST /orchestrate/workflow (safe_optimization)" "POST" "/orchestrate/workflow" \
+-  '{"workflow":"safe_optimization","payload":{"treasury_address":"GCTREASURY123"}}'
+-echo ""
+-
+-# Test 6: Transaction Compliance Workflow
+-echo "6. Workflow - Transaction Compliance"
+-test_endpoint "POST /orchestrate/workflow (transaction_compliance)" "POST" "/orchestrate/workflow" \
+-  '{"workflow":"transaction_compliance","payload":{"user_address":"GCUSER123","amount_usd":10000,"asset":"USDC"}}'
+-echo ""
+-
+-# Test 7: Monitor & Mitigate Workflow
+-echo "7. Workflow - Monitor & Mitigate"
+-test_endpoint "POST /orchestrate/workflow (monitor_mitigate)" "POST" "/orchestrate/workflow" \
+-  '{"workflow":"monitor_mitigate","payload":{"user_address":"GCUSER123"}}'
+-echo ""
+-
+-# Test 8: Convenience Endpoint - Treasury Optimize
+-echo "8. Convenience - Treasury Optimize"
+-test_endpoint "POST /treasury/optimize" "POST" "/treasury/optimize?treasury_address=GCTREASURY123"
+-echo ""
+-
+-# Test 9: Convenience Endpoint - Transaction Check
+-echo "9. Convenience - Transaction Check"
+-test_endpoint "POST /transaction/check" "POST" "/transaction/check?user_address=GCUSER123&amount_usd=1000&asset=USDC"
+-echo ""
+-
+-# Test 10: Convenience Endpoint - Risk Monitor
+-echo "10. Convenience - Risk Monitor"
+-test_endpoint "POST /risk/monitor" "POST" "/risk/monitor?user_address=GCUSER123"
+-echo ""
+-
+-# Summary
+-echo "================================================"
+-echo "Test Summary:"
+-echo -e "${GREEN}Passed: $PASSED${NC}"
+-echo -e "${RED}Failed: $FAILED${NC}"
+-echo ""
+-
+-if [ $FAILED -eq 0 ]; then
+-  echo -e "${GREEN}✓ All tests passed!${NC}"
+-  exit 0
+-else
+-  echo -e "${RED}✗ Some tests failed${NC}"
+-  exit 1
+-fi
+diff --git a/agents/treasury_manager.py b/agents/treasury_manager.py
+deleted file mode 100644
+index e0f62d6..0000000
+--- a/agents/treasury_manager.py
++++ /dev/null
+@@ -1,145 +0,0 @@
+-"""
+-TreasuryManager Agent - Automated Yield Optimization & Treasury Management
+-Manages protocol treasury, auto-compounds yields, rebalances pools
+-"""
+-import os
+-import httpx
+-from typing import Dict, Any, List
+-from dotenv import load_dotenv
+-
+-load_dotenv()
+-
+-class TreasuryManagerAgent:
+-    def __init__(self):
+-        self.backend_url = os.getenv("BACKEND_URL", "http://localhost:3000")
+-        self.min_compound_threshold = 50  # $50 min to justify gas fees
+-        self.target_apy = 0.08  # 8% target APY
+-        
+-    async def optimize_treasury_yield(self, treasury_address: str) -> Dict[str, Any]:
+-        """Otimiza yield da tesouraria do protocolo"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            # Get current treasury positions (fallback vazio se endpoint inexistente)
+-            positions: List[Dict[str, Any]] = []
+-            try:
+-                positions_resp = await client.get(
+-                    f"{self.backend_url}/defi/blend/positions/{treasury_address}"
+-                )
+-                if positions_resp.status_code == 200:
+-                    positions = positions_resp.json()
+-            except httpx.HTTPError:
+-                positions = []
+-            
+-            optimization_plan = []
+-            total_earnings = 0
+-            
+-            for pos in positions:
+-                asset = pos.get("asset")
+-                value_usd = pos.get("valueUSD", 0)
+-                current_apy = pos.get("apy", 0)
+-                
+-                # Find optimal pool for this asset
+-                try:
+-                    pool_resp = await client.get(
+-                        f"{self.backend_url}/defi/blend/optimal-pool/{asset}"
+-                    )
+-                    if pool_resp.status_code == 200:
+-                        optimal_pool = pool_resp.json()
+-                        optimal_apy = optimal_pool.get("estimatedAPY", 0)
+-                        if optimal_apy > current_apy + 0.02:  # 2% improvement threshold
+-                            potential_gain = value_usd * (optimal_apy - current_apy)
+-                            optimization_plan.append({
+-                                "asset": asset,
+-                                "current_pool": pos.get("poolId"),
+-                                "optimal_pool": optimal_pool.get("poolId"),
+-                                "current_apy": current_apy,
+-                                "optimal_apy": optimal_apy,
+-                                "position_value": value_usd,
+-                                "estimated_annual_gain": potential_gain,
+-                                "action": "MIGRATE_POOL"
+-                            })
+-                            total_earnings += potential_gain
+-                except httpx.HTTPError:
+-                    pass
+-            
+-            return {
+-                "treasury_address": treasury_address,
+-                "total_positions": len(positions),
+-                "optimization_opportunities": len(optimization_plan),
+-                "estimated_annual_gain": total_earnings,
+-                "optimization_plan": optimization_plan,
+-                "recommendation": self._generate_optimization_recommendation(optimization_plan)
+-            }
+-    
+-    async def auto_compound_yields(self, treasury_address: str) -> Dict[str, Any]:
+-        """Auto-compounding de yields acumulados"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            try:
+-                positions_resp = await client.get(
+-                    f"{self.backend_url}/defi/blend/positions/{treasury_address}"
+-                )
+-                positions = positions_resp.json() if positions_resp.status_code == 200 else []
+-            except httpx.HTTPError:
+-                positions = []
+-            
+-            compounds_executed = []
+-            total_compounded = 0
+-            
+-            for pos in positions:
+-                asset = pos.get("asset")
+-                accrued_interest = pos.get("accruedInterestUSD", 0)
+-                
+-                if accrued_interest >= self.min_compound_threshold:
+-                    # Execute auto-compound
+-                    try:
+-                        compound_resp = await client.post(
+-                            f"{self.backend_url}/defi/blend/auto-compound",
+-                            json={
+-                                "userAddress": treasury_address,
+-                                "asset": asset,
+-                                "poolId": pos.get("poolId")
+-                            }
+-                        )
+-                        if compound_resp.status_code == 200:
+-                            result = compound_resp.json()
+-                            compounds_executed.append({
+-                                "asset": asset,
+-                                "amount_compounded": accrued_interest,
+-                                "new_balance": result.get("newBalance"),
+-                                "transaction_hash": result.get("transactionHash")
+-                            })
+-                            total_compounded += accrued_interest
+-                    except httpx.HTTPError:
+-                        pass
+-            
+-            return {
+-                "treasury_address": treasury_address,
+-                "compounds_executed": len(compounds_executed),
+-                "total_compounded_usd": total_compounded,
+-                "details": compounds_executed
+-            }
+-    
+-    def _generate_optimization_recommendation(self, plan: List[Dict]) -> str:
+-        """Gera recomendação de otimização"""
+-        if not plan:
+-            return "Treasury is optimally allocated. No migration needed."
+-        
+-        total_gain = sum(p["estimated_annual_gain"] for p in plan)
+-        
+-        if total_gain > 10_000:
+-            return f"HIGH PRIORITY: Migrate {len(plan)} position(s) to earn ${total_gain:,.2f}/year more."
+-        elif total_gain > 1_000:
+-            return f"RECOMMENDED: Optimize {len(plan)} position(s) for ${total_gain:,.2f}/year gain."
+-        else:
+-            return f"Optional: Minor optimization available (${total_gain:,.2f}/year)."
+-    
+-    async def rebalance_treasury(self, treasury_address: str) -> Dict[str, Any]:
+-        """Rebalanceia tesouraria entre pools"""
+-        async with httpx.AsyncClient(timeout=httpx.Timeout(5.0, connect=3.0)) as client:
+-            try:
+-                resp = await client.post(
+-                    f"{self.backend_url}/defi/blend/rebalance",
+-                    json={"userAddress": treasury_address}
+-                )
+-                return resp.json() if resp.status_code == 200 else {"error": "Rebalance failed"}
+-            except httpx.HTTPError as e:
+-                return {"error": f"Rebalance request failed: {str(e)}"}
+diff --git a/apps/frontend/messages/pt.json b/apps/frontend/messages/pt.json
+index 204f227..d23e713 100644
+--- a/apps/frontend/messages/pt.json
++++ b/apps/frontend/messages/pt.json
+@@ -1,5 +1,5 @@
+ {
+-  "deploy_now": "Deploy Now",
++  "deploy_now": "Implantar agora",
+   "docs": {
+     "title": "Documentation",
+     "subtitle": "Learn how to use Stellaro with our complete guides",
+@@ -57,47 +57,47 @@
+       "description": "Access repositories, documentation, and starter kits to accelerate your development"
+     }
+   },
+-  "go_next": "Go to Next.js website",
+-  "hero_title": "DeFi Credit Infrastructure on Stellar",
+-  "hero_subtitle": "Finance, manage risk and operate tokenized portfolios with transparency and automation.",
++  "go_next": "Próximo passo",
++  "hero_title": "Infraestrutura de Crédito DeFi na Stellar",
++  "hero_subtitle": "Financie, gerencie risco e opere portfólios tokenizados com transparência e automação.",
+   "routes": {
+-    "home": "Home",
+-    "login": "Login",
+-    "dashboard": "Dashboard",
+-    "analytics": "Analytics",
+-    "wallet": "Wallet",
++    "home": "Início",
++    "login": "Entrar",
++    "dashboard": "Painel",
++    "analytics": "Análises",
++    "wallet": "Carteira",
+     "stablecoin": "Stablecoin",
+-    "loans": "Loans",
+-    "portfolio": "Portfolio",
++    "loans": "Empréstimos",
++    "portfolio": "Portfólio",
+     "defi": "DeFi",
+-    "stats": "DeFi Stats",
+-    "liquidity": "Liquidity",
+-    "pools": "Liquidity Pools",
+-    "transactions": "Transactions",
+-    "history": "History",
+-    "bridge": "Bridge",
+-    "governance": "Governance",
+-    "vote": "Vote",
+-    "profile": "Profile",
++    "stats": "Estatísticas DeFi",
++    "liquidity": "Liquidez",
++    "pools": "Pools de Liquidez",
++    "transactions": "Transações",
++    "history": "Histórico",
++    "bridge": "Ponte",
++    "governance": "Governança",
++    "vote": "Votar",
++    "profile": "Perfil",
+     "pix": "Pix",
+-    "cards": "Cards",
+-    "settings": "Settings",
+-    "advanced": "Advanced Settings",
+-    "help": "Help",
+-    "insurance": "Insurance",
+-    "trading": "Trading",
++    "cards": "Cartões",
++    "settings": "Configurações",
++    "advanced": "Configurações Avançadas",
++    "help": "Ajuda",
++    "insurance": "Seguros",
++    "trading": "Negociação",
+     "chat": "Chat",
+-    "risk": "Risk",
+-    "analysis": "Risk Analysis",
+-    "docs": "Docs",
+-    "notifications": "Notifications",
+-    "learn": "Learn",
+-    "examples": "Examples",
++    "risk": "Risco",
++    "analysis": "Análise de Risco",
++    "docs": "Documentação",
++    "notifications": "Notificações",
++    "learn": "Aprender",
++    "examples": "Exemplos",
+     "dao": "DAO",
+     "rwa": "RWA",
+     "ssi": "SSI",
+-    "recurringPayments": "Recurring Payments",
+-    "recurring-payments": "Recurring Payments"
++    "recurringPayments": "Pagamentos Recorrentes",
++    "recurring-payments": "Pagamentos Recorrentes"
+   },
+   "common": {
+     "soon": "Coming Soon",
+@@ -304,9 +304,9 @@
+     "LOGGED_IN": "Login successful"
+   },
+   "wallet": {
+-    "title": "Stellar Wallet",
+-    "select_wallet": "Select a wallet",
+-    "not_detected": "not detected",
++    "title": "Carteira Stellar",
++    "select_wallet": "Selecione uma carteira",
++    "not_detected": "não detectada",
+     "status_installed": "instalada",
+     "status_needs_unlock": "instalada, desbloqueie a carteira",
+     "status_needs_open_extension": "instalada, abra a extensão",
+@@ -314,17 +314,17 @@
+     "status_web_wallet": "carteira web",
+     "status_ready": "pronta",
+     "status_unavailable": "indisponível",
+-    "detecting_wallets": "Detecting wallets...",
+-    "recheck": "Recheck",
+-    "recalc_title": "Recalculate available wallets",
+-    "disconnect": "Disconnect",
+-    "connecting": "Connecting...",
+-    "connect": "Connect",
+-    "connect_with": "Connect {name}",
+-    "wallet": "Wallet",
+-    "address": "Address",
+-    "xlm_balance_horizon": "XLM Balance (Horizon)",
+-    "section_my_wallet": "My Wallet",
++    "detecting_wallets": "Detectando carteiras...",
++    "recheck": "Reverificar",
++    "recalc_title": "Recalcular carteiras disponíveis",
++    "disconnect": "Desconectar",
++    "connecting": "Conectando...",
++    "connect": "Conectar",
++    "connect_with": "Conectar {name}",
++    "wallet": "Carteira",
++    "address": "Endereço",
++    "xlm_balance_horizon": "Saldo XLM (Horizon)",
++    "section_my_wallet": "Minha Carteira",
+     "login_to_view": "Login to view balances.",
+     "public_key": "Public Key",
+     "xlm_balance": "XLM Balance",
+@@ -403,75 +403,75 @@
+   "pix": {
+     "header": {
+       "title": "Pix",
+-      "subtitle": "Here you can deposit or withdraw via Pix.",
++      "subtitle": "Aqui você pode depositar ou sacar via Pix.",
+       "tagline": "Depósitos e saques com interface fintech da marca"
+     },
+     "service": {
+-      "status_title": "Service status",
+-      "available": "Available",
+-      "unavailable": "Unavailable",
+-      "maintenance": "Maintenance",
+-      "note_ok": "Operating normally",
++      "status_title": "Status do serviço",
++      "available": "Disponível",
++      "unavailable": "Indisponível",
++      "maintenance": "Manutenção",
++      "note_ok": "Operando normalmente",
+       "label": "Serviço",
+       "note_connect": "Conecte sua carteira para habilitar o PIX.",
+       "note_network": "Alterne para a rede Stellar configurada.",
+       "note_connected": "Conectado à rede Stellar configurada."
+     },
+     "ops": {
+-      "title": "Pix Operations",
+-      "deposit": "Deposit",
+-      "withdraw": "Withdraw"
++      "title": "Operações Pix",
++      "deposit": "Depositar",
++      "withdraw": "Sacar"
+     },
+     "deposit": {
+-      "how_much": "How much do you want to deposit?",
++      "how_much": "Quanto você deseja depositar?",
+       "placeholder_amount": "0.00",
+-      "auto_credit": "When you send Pix to the key below, your STLT-BRL balance will be credited automatically.",
+-      "temp_key": "Your temporary Pix key",
+-      "copy": "Copy",
+-      "copied": "Copied!",
+-      "qr": "QR (mock)",
+-      "qr_generated": "QR Code (mock) generated for Pix key: {key}",
+-      "instructions_title": "Instructions:",
+-      "i1": "Copy the Pix key above.",
+-      "i2": "Open your bank app, send the Pix and wait for confirmation.",
+-      "avg_time": "Average confirmation time: up to 5 minutes.",
+-      "limits": "Limits: daily R$ {daily} • Fee: {fee}%",
++      "auto_credit": "Ao enviar um Pix para a chave abaixo, seu saldo STLT-BRL será creditado automaticamente.",
++      "temp_key": "Sua chave Pix temporária",
++      "copy": "Copiar",
++      "copied": "Copiado!",
++      "qr": "QR (simulado)",
++      "qr_generated": "QR Code (simulado) gerado para a chave Pix: {key}",
++      "instructions_title": "Instruções:",
++      "i1": "Copie a chave Pix acima.",
++      "i2": "Abra o app do seu banco, envie o Pix e aguarde a confirmação.",
++      "avg_time": "Tempo médio de confirmação: até 5 minutos.",
++      "limits": "Limites: diário R$ {daily} • Taxa: {fee}%",
+       "generate_payload": "Gerar payload",
+       "payload_placeholder": "Gere um payload para renderizar com seu provedor de QR.",
+       "connect_wallet_alert": "Conecte uma carteira Stellar antes de gerar dados Pix.",
+       "payload_created_alert": "Payload Pix gerado."
+     },
+     "withdraw": {
+-      "how_much": "How much do you want to withdraw?",
++      "how_much": "Quanto você deseja sacar?",
+       "placeholder_amount": "0.00",
+-      "to_which_key": "To which Pix key?",
+-      "placeholder_key": "email, phone, CPF, or random key",
+-      "balances": "Available balance: R$ {balance} • Daily limit: R$ {daily} • Fee: {fee}%",
+-      "request": "Request Withdrawal",
+-      "confirm": "Confirm",
+-      "status_pending": "Withdrawal status: Awaiting approval (mock).",
+-      "need_valid": "Enter valid amount and Pix key.",
+-      "request_sent": "Withdrawal request sent (mock). Status: Awaiting approval.",
++      "to_which_key": "Para qual chave Pix?",
++      "placeholder_key": "e-mail, telefone, CPF ou chave aleatória",
++      "balances": "Saldo disponível: R$ {balance} • Limite diário: R$ {daily} • Taxa: {fee}%",
++      "request": "Solicitar Saque",
++      "confirm": "Confirmar",
++      "status_pending": "Status do saque: Aguardando aprovação (simulado).",
++      "need_valid": "Informe um valor e uma chave Pix válidos.",
++      "request_sent": "Solicitação de saque enviada (simulado). Status: Aguardando aprovação.",
+       "context_note": "As solicitações são preparadas a partir do contexto da carteira conectada.",
+       "connect_wallet_alert": "Conecte uma carteira Stellar antes de solicitar o saque.",
+       "insufficient_balance_alert": "Saldo STLT insuficiente para este valor de saque.",
+       "request_created_alert": "Solicitação de saque criada."
+     },
+     "history": {
+-      "title": "Recent Transactions",
+-      "empty": "No recent transactions.",
+-      "type_deposit": "Deposit",
+-      "type_withdraw": "Withdrawal",
+-      "status_done": "Completed",
+-      "status_pending": "Pending",
++      "title": "Transações Recentes",
++      "empty": "Nenhuma transação recente.",
++      "type_deposit": "Depósito",
++      "type_withdraw": "Saque",
++      "status_done": "Concluído",
++      "status_pending": "Pendente",
+       "loading": "Carregando histórico...",
+       "load_fail": "Falha ao carregar os dados da carteira."
+     },
+     "alerts": {
+-      "title": "Alerts",
+-      "a1": "Never send Pix to third parties on behalf of Stellaro.",
+-      "a2": "Always verify the key before transferring amounts.",
+-      "a3": "In case of maintenance, we will communicate through this channel."
++      "title": "Alertas",
++      "a1": "Nunca envie Pix para terceiros em nome da Stellaro.",
++      "a2": "Sempre verifique a chave antes de transferir valores.",
++      "a3": "Em caso de manutenção, avisaremos por este canal."
+     },
+     "help": {
+       "title": "Help & Support",
+@@ -549,23 +549,23 @@
+   },
+   "login": {
+     "login": {
+-      "title": "Welcome to Stellaro",
+-      "subtitle": "\"Your bridge between blockchain and the real world.\"",
+-      "auth": "Authentication",
+-      "passkey_login": "Login with Passkey",
+-      "passkey_login_loading": "Verifying passkey...",
+-      "passkey_register": "Register Passkey",
+-      "passkey_register_loading": "Registering...",
+-      "passkey_hint": "Fast, secure, no password. Use biometrics or trusted device.",
+-      "wallets_title": "Login with Blockchain Wallet",
+-      "freighter_button": "Login with Freighter",
+-      "freighter_install": "Install Freighter",
+-      "albedo_button": "Login with Albedo",
+-      "ledger_button": "Login with Ledger",
+-      "divider_or": "Or",
+-      "email_placeholder": "you@email.com",
+-      "email_button": "Login with Email",
+-      "email_loading": "Sending...",
++      "title": "Bem-vindo à Stellaro",
++      "subtitle": "\"Sua ponte entre blockchain e o mundo real.\"",
++      "auth": "Autenticação",
++      "passkey_login": "Entrar com Passkey",
++      "passkey_login_loading": "Verificando passkey...",
++      "passkey_register": "Registrar Passkey",
++      "passkey_register_loading": "Registrando...",
++      "passkey_hint": "Rápido, seguro e sem senha. Use biometria ou dispositivo confiável.",
++      "wallets_title": "Entrar com Carteira Blockchain",
++      "freighter_button": "Entrar com Freighter",
++      "freighter_install": "Instalar Freighter",
++      "albedo_button": "Entrar com Albedo",
++      "ledger_button": "Entrar com Ledger",
++      "divider_or": "Ou",
++      "email_placeholder": "voce@email.com",
++      "email_button": "Entrar com E-mail",
++      "email_loading": "Enviando...",
+       "email_prompt": "Enter the 6-digit code sent to your email",
+       "email_code_title": "Enter Verification Code",
+       "email_code_label": "Verification Code",
+@@ -1155,26 +1155,26 @@
+   },
+   "loans": {
+     "header": {
+-      "title": "Loans",
+-      "updated_now": "Updated now"
++      "title": "Empréstimos",
++      "updated_now": "Atualizado agora"
+     },
+     "intro": {
+-      "title": "Simple, transparent and secure credit",
+-      "p1": "Get credit using your tokens/real as collateral, without red tape. Use wisely — loans involve costs and risks. Simulate amounts and terms and see all costs before contracting.",
+-      "responsibility": "Financial responsibility: use credit to build wealth. Avoid compromising your budget."
++      "title": "Crédito simples, transparente e seguro",
++      "p1": "Obtenha crédito usando seus tokens como colateral, com regras determinísticas on-chain. Simule valores e prazos e confira todos os custos antes de contratar.",
++      "responsibility": "Responsabilidade financeira: use crédito de forma planejada e evite comprometer seu orçamento."
+     },
+     "pool": {
+-      "title": "Pool Parameters",
+-      "contract": "Contract",
+-      "ltv_max": "Max LTV",
+-      "apr": "Interest (APR)",
+-      "accounts": "Accounts",
+-      "total_deposits": "Total Deposits",
+-      "total_borrowed": "Total Borrowed"
++      "title": "Parâmetros do Pool",
++      "contract": "Contrato",
++      "ltv_max": "LTV Máximo",
++      "apr": "Juros (APR)",
++      "accounts": "Contas",
++      "total_deposits": "Total de Depósitos",
++      "total_borrowed": "Total Emprestado"
+     },
+     "active": {
+-      "title": "Active Loans",
+-      "none": "You don't have active loans.",
++      "title": "Empréstimos Ativos",
++      "none": "Você não possui empréstimos ativos.",
+       "effective_rate": "Effective rate: {apr}% APR",
+       "value": "Value",
+       "collateral": "Collateral",
+@@ -1272,8 +1272,8 @@
+   },
+   "home": {
+     "getting_started": {
+-      "edit_file": "Edit {file} to get started.",
+-      "save_and_view": "Save and see changes instantly."
++      "edit_file": "Edite {file} para começar.",
++      "save_and_view": "Salve e veja as alterações instantaneamente."
+     },
+     "footer": {
+       "brand": "Stellaro"
+@@ -1454,15 +1454,15 @@
+   "stablecoin": {
+     "header": {
+       "title": "Stablecoin",
+-      "updated": "Updated on {when}",
++      "updated": "Atualizado em {when}",
+       "loading": "Carregando..."
+     },
+     "common": {
+-      "soon": "Coming Soon"
++      "soon": "Em breve"
+     },
+     "balances": {
+       "common": {
+-        "balance": "Balance: {amount} STLT"
++        "balance": "Saldo: {amount} STLT"
+       },
+       "brl": {
+         "title": "STLT-BRL",
+@@ -1471,28 +1471,28 @@
+       "usd": {
+         "title": "STLT-USD",
+         "value": "{value}",
+-        "note_mock": "Estimated in USD (mock)"
++        "note_mock": "Estimado em USD (simulado)"
+       }
+     },
+     "contract": {
+-      "title": "Contract",
++      "title": "Contrato",
+       "id": "ID",
+-      "symbol": "Symbol",
+-      "asset": "Asset",
++      "symbol": "Símbolo",
++      "asset": "Ativo",
+       "status": "Status",
+-      "status_active": "active",
+-      "status_paused": "paused"
++      "status_active": "ativo",
++      "status_paused": "pausado"
+     },
+     "actions": {
+-      "title": "Actions",
+-      "mint": "Mint",
+-      "burn": "Burn",
+-      "send": "Send",
+-      "receive": "Receive",
+-      "note_mvp": "In MVP, actions remain disabled while real integration is finalized."
++      "title": "Ações",
++      "mint": "Emitir",
++      "burn": "Queimar",
++      "send": "Enviar",
++      "receive": "Receber",
++      "note_mvp": "No MVP em Testnet, ações seguem o modo simulado enquanto a integração real está fora do escopo."
+     },
+     "movements": {
+-      "title": "Recent Movements",
++      "title": "Movimentações Recentes",
+       "item_line": "{date} • {type} {amount} {asset}",
+       "status": "Status: {status}",
+       "view_wallet": "view"
+diff --git a/contracts/zk_verifier/src/lib.rs b/contracts/zk_verifier/src/lib.rs
+index 7b38bb3..1a75c98 100644
+--- a/contracts/zk_verifier/src/lib.rs
++++ b/contracts/zk_verifier/src/lib.rs
+@@ -74,6 +74,9 @@ enum DataKey {
+     Paused,                 // Emergency pause
+ }
+ 
++const TTL_THRESHOLD: u32 = 17_280;
++const TTL_BUMP: u32 = 518_400;
++
+ fn read_bool(env: &Env, key: &DataKey) -> bool {
+     env.storage()
+         .persistent()
+@@ -83,6 +86,9 @@ fn read_bool(env: &Env, key: &DataKey) -> bool {
+ 
+ fn write_bool(env: &Env, key: &DataKey, val: bool) {
+     env.storage().persistent().set(key, &val);
++    env.storage()
++        .persistent()
++        .extend_ttl(key, TTL_THRESHOLD, TTL_BUMP);
+ }
+ 
+ fn read_u32(env: &Env, key: &DataKey) -> u32 {
+@@ -94,6 +100,9 @@ fn read_u32(env: &Env, key: &DataKey) -> u32 {
+ 
+ fn write_u32(env: &Env, key: &DataKey, val: u32) {
+     env.storage().persistent().set(key, &val);
++    env.storage()
++        .persistent()
++        .extend_ttl(key, TTL_THRESHOLD, TTL_BUMP);
+ }
+ 
+ fn read_u64(env: &Env, key: &DataKey) -> u64 {
+@@ -105,6 +114,9 @@ fn read_u64(env: &Env, key: &DataKey) -> u64 {
+ 
+ fn write_u64(env: &Env, key: &DataKey, val: u64) {
+     env.storage().persistent().set(key, &val);
++    env.storage()
++        .persistent()
++        .extend_ttl(key, TTL_THRESHOLD, TTL_BUMP);
+ }
+ 
+ #[contract]
+@@ -127,9 +139,15 @@ impl ZkVerifierContract {
+         assert!(min_score <= 1000, "invalid min_score");
+ 
+         env.storage().persistent().set(&DataKey::Admin, &admin);
++        env.storage()
++            .persistent()
++            .extend_ttl(&DataKey::Admin, TTL_THRESHOLD, TTL_BUMP);
+         env.storage()
+             .persistent()
+             .set(&DataKey::VerificationKey, &verification_key);
++        env.storage()
++            .persistent()
++            .extend_ttl(&DataKey::VerificationKey, TTL_THRESHOLD, TTL_BUMP);
+         write_u32(&env, &DataKey::MinScore, min_score);
+         write_u64(&env, &DataKey::ProofExpiry, 86400); // 24h default
+         write_bool(&env, &DataKey::Paused, false);
+@@ -201,7 +219,7 @@ impl ZkVerifierContract {
+         // Calculate expiry
+         let now = env.ledger().timestamp();
+         let expiry_duration = read_u64(&env, &DataKey::ProofExpiry);
+-        let expires_at = now + expiry_duration;
++        let expires_at = now.checked_add(expiry_duration).expect("expiry overflow");
+ 
+         // Store credit score
+         let credit_score = CreditScore {
+@@ -211,9 +229,11 @@ impl ZkVerifierContract {
+             proof_nonce: nonce.clone(),
+         };
+ 
++        let score_key = DataKey::Score(user.clone());
++        env.storage().persistent().set(&score_key, &credit_score);
+         env.storage()
+             .persistent()
+-            .set(&DataKey::Score(user.clone()), &credit_score);
++            .extend_ttl(&score_key, TTL_THRESHOLD, TTL_BUMP);
+ 
+         // Mark nonce as used
+         write_bool(&env, &DataKey::UsedNonces(nonce), true);
+@@ -272,6 +292,9 @@ impl ZkVerifierContract {
+         env.storage()
+             .persistent()
+             .set(&DataKey::VerificationKey, &new_key);
++        env.storage()
++            .persistent()
++            .extend_ttl(&DataKey::VerificationKey, TTL_THRESHOLD, TTL_BUMP);
+ 
+         env.events()
+             .publish_event(&VkeyUpdatedEvent { event: true });
+diff --git a/docs/DAILY_RISK_MATRIX.md b/docs/DAILY_RISK_MATRIX.md
+index 9d4ae82..9c2c184 100644
+--- a/docs/DAILY_RISK_MATRIX.md
++++ b/docs/DAILY_RISK_MATRIX.md
+@@ -22,7 +22,7 @@ Purpose: track active risks with ownership, severity, mitigation, and deadline.
+ | R-003 | DEX integration pending | High | Smart Contract Lead | Blend readiness endpoint added (`/defi/blend/positions/status`) and focused controller coverage validated; remaining work is runtime integration and ABI compatibility | 2026-06-10 | In Progress | apps/backend/src/defi/blend/positions.controller.ts |
+ | R-004 | Frontend automated tests insufficient for critical flows | High | Frontend Lead | Add auth/payments/governance/wallet tests and run in CI; wallet detection, governance vote, login validation, passkey session, dashboard, stablecoin, profile auth, wallet fallback, loans, portfolio, governance page, trading, chat, Pix, notifications, docs, home, help, learn, recurring payments page, settings, settings advanced, DAO, insurance, bridge, RWA, SSI, cards, v4, risk, transactions history, risk analysis, dashboard analytics, admin analytics, liquidity pools, liquidity manage, examples, and DeFi stats coverage added as first Week 4 frontend slices | 2026-06-14 | In Progress | apps/frontend/src/__tests__/defi-stats-page.test.tsx |
+ | R-005 | Backend low-coverage modules in guards/controllers | High | Backend Lead | Expand specs and enforce coverage trend monitoring; Soroban VC issuance status coverage added as a first Week 4 slice | 2026-06-14 | In Progress | apps/backend/src/chain/soroban.service.spec.ts |
+-| R-006 | Agent stack lacks automated validation and pip audit in CI | High | QA Lead | Add agent tests and pip audit CI step | 2026-06-17 | Open | agents/requirements.txt |
++| R-006 | Agent stack lacks automated validation and pip audit in CI | High | QA Lead | Legacy `agents/` directory completely removed from repository and CI | 2026-12-31 | Closed | scripts/check-docs-bilingual.py |
+ | R-008 | Rust audit warnings remain in contracts dependency chain (unmaintained/unsound/yanked transitives) | Medium | Smart Contract Lead | Keep dependency watchlist, evaluate upstream upgrades, and treat warnings as tracked debt while blocking only confirmed vulnerabilities | 2026-06-10 | In Progress | contracts/Cargo.lock |
+ | R-007 | Testnet release evidence not fully linked in the deployment registry | Critical | Program Lead | Attach real evidence links and run release candidate rehearsal on Testnet | 2026-06-20 | Open | docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.md |
+ 
+diff --git a/docs/DAILY_RISK_MATRIX.pt-BR.md b/docs/DAILY_RISK_MATRIX.pt-BR.md
+index 9a3c7ca..796d1b4 100644
+--- a/docs/DAILY_RISK_MATRIX.pt-BR.md
++++ b/docs/DAILY_RISK_MATRIX.pt-BR.md
+@@ -22,7 +22,7 @@ Propósito: acompanhar riscos ativos com responsável, severidade, mitigação e
+ | R-003 | Integração DEX pendente | Alto | Líder de Smart Contracts | Endpoint de prontidão do Blend adicionado (`/defi/blend/positions/status`) e cobertura focada de controlador validada; trabalho restante é integração de runtime e compatibilidade de ABI | 2026-06-10 | Em Andamento | apps/backend/src/defi/blend/positions.controller.ts |
+ | R-004 | Testes automatizados de frontend insuficientes para fluxos críticos | Alto | Líder de Frontend | Adicionar testes de auth/payments/governance/wallet e rodar na CI; cobertura adicionada como primeiras fatias de frontend da Semana 4: detecção de carteira, votação de governança, validação de login, sessão de passkey, dashboard, stablecoin, auth de perfil, fallback de carteira, empréstimos, portfólio, página de governança, trading, chat, Pix, notificações, docs, home, help, learn, página de pagamentos recorrentes, configurações, configurações avançadas, DAO, seguros, bridge, RWA, SSI, cartões, v4, risco, histórico de transações, análise de risco, analytics do dashboard, analytics de admin, pools de liquidez, gestão de liquidez, exemplos e estatísticas DeFi | 2026-06-14 | Em Andamento | apps/frontend/src/__tests__/defi-stats-page.test.tsx |
+ | R-005 | Módulos de backend com baixa cobertura em guards/controllers | Alto | Líder de Backend | Expandir specs e impor monitoramento de tendência de cobertura; cobertura de status de emissão de VC Soroban adicionada como primeira fatia da Semana 4 | 2026-06-14 | Em Andamento | apps/backend/src/chain/soroban.service.spec.ts |
+-| R-006 | Stack de agentes sem validação automatizada e pip audit na CI | Alto | Líder de QA | Adicionar testes de agentes e etapa de pip audit na CI | 2026-06-17 | Aberto | agents/requirements.txt |
++| R-006 | Stack de agentes sem validação automatizada e pip audit na CI | Alto | Líder de QA | Diretório legado `agents/` completamente removido do repositório e da CI | 2026-12-31 | Encerrado | scripts/check-docs-bilingual.py |
+ | R-008 | Avisos da auditoria Rust permanecem na cadeia de dependências dos contratos (transitivas unmaintained/unsound/yanked) | Médio | Líder de Smart Contracts | Manter lista de observação de dependências, avaliar upgrades upstream e tratar avisos como dívida rastreada, bloqueando apenas vulnerabilidades confirmadas | 2026-06-10 | Em Andamento | contracts/Cargo.lock |
+ | R-007 | Evidências da release Testnet não totalmente vinculadas no registro de deploy | Crítico | Líder do Programa | Anexar links de evidência reais e executar ensaio do release candidate em Testnet | 2026-06-20 | Aberto | docs/SMART_CONTRACT_DEPLOYMENT_REGISTRY.pt-BR.md |
+ 
+diff --git a/docs/DEV_ENVIRONMENT_SETUP.md b/docs/DEV_ENVIRONMENT_SETUP.md
+index 70f7620..201d6fd 100644
+--- a/docs/DEV_ENVIRONMENT_SETUP.md
++++ b/docs/DEV_ENVIRONMENT_SETUP.md
+@@ -52,7 +52,7 @@ npm run lint
+ npm run build
+ ```
+ 
+-For service-specific flows, follow the dedicated guides under `docs/`, `apps/`, `agents/`, and `contracts/`.
++For service-specific flows, follow the dedicated guides under `docs/`, `apps/`, and `contracts/`.
+ 
+ ---
+ 
+diff --git a/docs/DEV_ENVIRONMENT_SETUP.pt-BR.md b/docs/DEV_ENVIRONMENT_SETUP.pt-BR.md
+index 75ae21c..21150da 100644
+--- a/docs/DEV_ENVIRONMENT_SETUP.pt-BR.md
++++ b/docs/DEV_ENVIRONMENT_SETUP.pt-BR.md
+@@ -52,7 +52,7 @@ npm run lint
+ npm run build
+ ```
+ 
+-Para fluxos específicos de serviço, siga os guias dedicados em `docs/`, `apps/`, `agents/` e `contracts/`.
++Para fluxos específicos de serviço, siga os guias dedicados em `docs/`, `apps/` e `contracts/`.
+ 
+ ---
+ 
+diff --git a/scripts/check-docs-bilingual.py b/scripts/check-docs-bilingual.py
+index d02928d..1ed082b 100755
+--- a/scripts/check-docs-bilingual.py
++++ b/scripts/check-docs-bilingual.py
+@@ -47,15 +47,10 @@ for scan_dir in ('apps', 'contracts', 'tools', 'scripts', 'docs', 'agents'):
+                 continue
+             errors.append(f'ElizaOS reference found in {file_path}')
+ 
+-# 4b. Explicit guard on legacy root/agent entry files (ElizaOS regression + no secrets)
+-for rel in ('agents/Dockerfile', 'Links Stellar.md'):
+-    guard_file = ROOT / rel
+-    if not guard_file.exists():
+-        errors.append(f'Missing guarded file: {rel}')
+-        continue
+-    content = guard_file.read_text(encoding='utf-8', errors='ignore').lower()
+-    if 'elizaos' in content or 'eliza' in content:
+-        errors.append(f'ElizaOS reference found in guarded file: {rel}')
++# 4b. Block legacy AI agent directory and duplicate root links file from returning
++for forbidden_path in ('agents', 'Links Stellar.md'):
++    if (ROOT / forbidden_path).exists():
++        errors.append(f'Forbidden legacy path present in repo: {forbidden_path}')
+ 
+ # 4c. Block any plain-text patch dumps from the repository
+ for patch_file in sorted(ROOT.rglob('*.patch.txt')):

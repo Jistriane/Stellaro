@@ -1,0 +1,2 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=5000000

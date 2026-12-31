@@ -1,0 +1,59 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=0
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 4ed26727b784f4ab4322d294fc9aba27469d6f22e3cddc176ccc3c4ad0719cbd
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/4ed26727b784f4ab4322d294fc9aba27469d6f22e3cddc176ccc3c4ad0719cbd
+📅 CAB2HQ7XQ2CS4ROO4E3PZVJASXUNEKWTDFGRRGIPVUFHGQC24HKZHJIZ - Success - Event: MintEvent (mint_event), to: "GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX", amount: "2000000"
+stablecoin.balance_after_mint(source)=2000000
+stablecoin.mint_status=ok
+
+== [2/5] Configure BatchExecutor stablecoin/router ==
+stablecoin.has_balance_fn=true
+
+== [3/5] Execute Batch payment transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 966f82f33d855affbe07a16a981cf2304e37c0e65032b1f8366360d6ca81dfa8
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/966f82f33d855affbe07a16a981cf2304e37c0e65032b1f8366360d6ca81dfa8
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 2b7dc3e6c52d8f65469863773f22347c5c0e7176c857639c485dcf50267c2ac0
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/2b7dc3e6c52d8f65469863773f22347c5c0e7176c857639c485dcf50267c2ac0
+📅 CAB2HQ7XQ2CS4ROO4E3PZVJASXUNEKWTDFGRRGIPVUFHGQC24HKZHJIZ - Success - Event: [{"symbol":"transfer_event"}] = {"map":[{"key":{"symbol":"amount"},"val":{"u128":"1000000"}},{"key":{"symbol":"from"},"val":{"address":"GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX"}},{"key":{"symbol":"to"},"val":{"address":"GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX"}}]}
+batch.payment_mode=token_transfer
+batch.execute_batch result=[
+  {
+    "gas_used": 0,
+    "return_value": "1000000",
+    "success": true
+  }
+]
+stablecoin.balance_before(recipient)=2000000
+stablecoin.balance_after(recipient)=3000000
+
+== [4/5] Execute MEV protected order transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 34f0edf2ec3ed6aa19112803fdf600f45fc219e47de113d9438cb7d4723506a7
+🌎 Sending transaction…
+❌ error: transaction submission failed: Some(
+    TransactionResult {
+        fee_charged: 12842,
+        result: TxFailed(
+            VecM(
+                [
+                    OpInner(
+                        InvokeHostFunction(
+                            Trapped,
+                        ),
+                    ),
+                ],
+            ),
+        ),
+        ext: V0,
+    },
+)
+ERROR: strict on-chain mode requires successful on-chain MEV order creation.

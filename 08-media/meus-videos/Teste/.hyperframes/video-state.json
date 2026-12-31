@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "historyId": "45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5",
+  "currentRevision": "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/7a/7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/90/90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "9c09c867673618bf2235771dccad23d3d266b1d2d73a2ebffaf0cb0f406f847d",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/9c/9c09c867673618bf2235771dccad23d3d266b1d2d73a2ebffaf0cb0f406f847d"
+    },
+    "meta.json": {
+      "hash": "9eb964e9142b8449398821fbca2f2f4a9d42707ebb53c177b45d594c8c8122f2",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/9e/9eb964e9142b8449398821fbca2f2f4a9d42707ebb53c177b45d594c8c8122f2"
+    },
+    "package.json": {
+      "hash": "50e004cf2320aef900a1cf206a70bd7bad4431c4a2abf6d875f22893f9f15b60",
+      "content": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/50/50e004cf2320aef900a1cf206a70bd7bad4431c4a2abf6d875f22893f9f15b60"
+    }
+  },
+  "revisions": {
+    "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798733754360,
+      "endedAt": 1798733754361,
+      "files": {
+        "index.html": {
+          "before": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/bc/bc7ff2e743d8c95e30ff5c0cc87ad41e44151942473924011cdad94a9a5e35fe",
+          "after": "/home/jistriane/.cache/hyperframes/history/45c72c97-d1bf-4ac2-bc8a-7359a6ace0e5/blobs/9c/9c09c867673618bf2235771dccad23d3d266b1d2d73a2ebffaf0cb0f406f847d"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0",
+      "id": "56921c70-6799-43aa-a4ad-d8918b20acb1"
+    },
+    "revisions": {
+      "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0": [
+        {
+          "id": "56921c70-6799-43aa-a4ad-d8918b20acb1",
+          "scope": "project",
+          "report": "/home/jistriane/Stellaro/Stellaro/meus-videos/Teste/.hyperframes/artifacts/checks/56921c70-6799-43aa-a4ad-d8918b20acb1.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798733757888,
+          "contentHash": "b669efba12774d7303d0097421746f606ecc4f864fb40a09db99c835fd3e0c01",
+          "revision": "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0",
+          "inputFingerprint": "02edddb2bc802ac85a44cfaa81693620508b7ff94d4e63dec4df2e23defda03a",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "9369537f-24ce-4aad-a7d7-3cfae7ff9d21",
+      "completedAt": 1798733769371,
+      "output": "/home/jistriane/Stellaro/Stellaro/meus-videos/Teste/renders/Teste_2026-12-31_13-16-03_961673e218f6.mp4",
+      "status": "completed",
+      "revision": "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0"
+    },
+    "retainedRevisions": [
+      "3286da8a-3d70-4fe7-ba79-b7586cfd4bf0"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

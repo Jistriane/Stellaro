@@ -1,0 +1,34 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=0
+❌ error: transaction simulation failed: HostError: Error(Contract, #12)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(Contract, #12)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, mint_guarded], data:[GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, 2000000, 1000]
+
+WARN: mint_guarded failed; continuing with fallback payment mode if needed.
+stablecoin.balance_after_mint(source)=0
+stablecoin.mint_status=failed
+
+== [2/5] Configure BatchExecutor stablecoin/router ==
+stablecoin.has_balance_fn=false
+
+== [3/5] Execute Batch payment transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: a54e51edb0219babbb238b43a88fb9924dce0ffc371c8b50420763e587615b0f
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a54e51edb0219babbb238b43a88fb9924dce0ffc371c8b50420763e587615b0f
+❌ error: transaction simulation failed: HostError: Error(Contract, #8)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[error, Error(Contract, #8)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[fn_return, balance_of], data:0
+   2: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, balance_of], data:GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+   3: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[error, Error(WasmVm, MissingValue)], data:["contract try_call failed", balance, [GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX]]
+   4: [Failed Diagnostic Event (not emitted)] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(WasmVm, MissingValue)], data:["trying to invoke non-existent contract function", balance]
+   5: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, balance], data:GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+   6: [Diagnostic Event] topics:[fn_call, CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, execute_batch], data:[[{amount: 1000000, asset: CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, op_type: [Payment], params: Bytes(0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), target: GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX}], GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX]
+
+ERROR: strict on-chain mode requires token-transfer payment path without fallback.
+DETAILS: stablecoin_has_balance_fn=false, balance_after_mint=0, payment_amount=1000000, payment_setup_ok=1

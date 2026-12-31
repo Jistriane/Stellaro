@@ -1,0 +1,17 @@
+== Stellaro Testnet Integration Smoke ==
+Network: testnet
+Source account alias: <none>
+Source address: GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+Env file: /home/jistriane/Stellaro/Stellaro/contracts/.env-testnet
+RUN_MUTATIONS=0
+
+[1/4] Read-only checks: Stablecoin
+stablecoin.balance(source) = 11000000
+
+[2/4] Read-only checks: Batch Executor
+❌ error: transaction simulation failed: HostError: Error(Contract, #2)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CB4JL3UCIUGGZNPFEO3AJF6YEPB7YXA5RL7ESLQSCRDCH2VIPML7NT6K, topics:[error, Error(Contract, #2)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] topics:[fn_call, CB4JL3UCIUGGZNPFEO3AJF6YEPB7YXA5RL7ESLQSCRDCH2VIPML7NT6K, get_admin], data:Void
+

@@ -1,0 +1,36 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=0
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 6fc8931a14d5550a5acdd4083e0affbae83ed5531922a152543cb89e74a857ae
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/6fc8931a14d5550a5acdd4083e0affbae83ed5531922a152543cb89e74a857ae
+📅 CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG - Success - Event: MintEvent (mint_event), to: "GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX", amount: "2000000"
+stablecoin.balance_after_mint(source)=2000000
+stablecoin.mint_status=ok
+
+== [2/5] Configure BatchExecutor stablecoin/router ==
+stablecoin.has_balance_fn=false
+
+== [3/5] Execute Batch payment transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: e91091ef3832ebab881dbbb9232d4d51f3e2b5556581079a083689a7cf008931
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/e91091ef3832ebab881dbbb9232d4d51f3e2b5556581079a083689a7cf008931
+❌ error: transaction simulation failed: HostError: Error(Contract, #7)
+
+Event log (newest first):
+   0: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[error, Error(Contract, #7)], data:"escalating Ok(ScErrorType::Contract) frame-exit to Err"
+   1: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[error, Error(WasmVm, MissingValue)], data:["contract try_call failed", transfer, [GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, 1000000]]
+   2: [Failed Diagnostic Event (not emitted)] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(WasmVm, MissingValue)], data:["trying to invoke non-existent contract function", transfer]
+   3: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, transfer], data:[GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX, 1000000]
+   4: [Diagnostic Event] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[fn_return, balance_of], data:2000000
+   5: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, balance_of], data:GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+   6: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[error, Error(WasmVm, MissingValue)], data:["contract try_call failed", balance, [GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX]]
+   7: [Failed Diagnostic Event (not emitted)] contract:CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, topics:[error, Error(WasmVm, MissingValue)], data:["trying to invoke non-existent contract function", balance]
+   8: [Diagnostic Event] contract:CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, topics:[fn_call, CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, balance], data:GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX
+   9: [Diagnostic Event] topics:[fn_call, CCITGXTJLO6OR4MMOQAHSOSC4W42VEKABRK5TS6UNLK47GHOHQTI4KM7, execute_batch], data:[[{amount: 1000000, asset: CCX2C7SN3RXKAVTFTNBQ5MCWLY2WEGXWGRKVFKJ427HN745CHXNRRBVG, op_type: [Payment], params: Bytes(0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), target: GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX}], GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX]
+
+ERROR: strict on-chain mode requires token-transfer payment path without fallback.
+DETAILS: stablecoin_has_balance_fn=false, balance_after_mint=2000000, payment_amount=1000000, payment_setup_ok=1

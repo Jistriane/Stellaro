@@ -1,0 +1,26 @@
+{
+  "network": "testnet",
+  "release": "20261231T070029Z",
+  "deployer": "GDCYFDDGS3RKXCBVU4S3K7XPI3KNRSTV4F2YFJ7YN7DFKRMLP4MSAPX4",
+  "transactions": {
+    "vc_registry": "5d73ca18e80a2b7fef512a3ac01e35bb008d831d6fc3b1cd7a5570841d6f526f",
+    "risklock": "49de856b1e226080d4e24f6bb263288f89b9b7357460b7414086a568dff309d7",
+    "stablecoin": "5f2ceea134771cd66661aba316da918a8d509dc018cfc56ae8bb19e9823772b4",
+    "zk_verifier": "807d503fc73bf810c19c83d0c67de58e754bc32992ac8b80c435dfc26a6a9818",
+    "loans_pool": "fbdc14e6b0c57cf50d6b444c18963ea9f87ec7836938dcf873181a3c53c622c2",
+    "portfolio": "09515b278ce3183ee380ae2182be91db24d78ec0799b8ae8861814d4e143791a",
+    "governance": "7d68c1bc28c1c99fb94f7e4e3a27b488a34d1964e702c05d7e6c25ba0d0f0c2a",
+    "batch_executor": "2dd2a9be8f228e4e3d238c5da601fe11a1a44a30957b5b167cf98886b3e171f2",
+    "mev_guard": "3fc9fc2326078eb99bc4ac0e1c6a12b3a0283fcd10f1b6178ceb51f8236677fd",
+    "rwa_tokenizer": "934e62dc02f7d67e52901ecf0f6a85bc00f2fd26b8b5cc6245ea574c95179dc2",
+    "institutional_vault": "6d54ac71ee7a3cfbf5797702fefd29cb1fb084b7950de59dbc8418a242abc2c2",
+    "dao_governance": "78fd71a5fdaf6eff7df6d150d35db05021b56d35914d8858db9355676e298292",
+    "recurring_payments": "b968caf94ac6fe665bb6508c2ec399f636b72118399ca87d9d75597b2fb6b283",
+    "insurance_pool": "d35d6ae1dd26d91ee4b1aa596dd48d7f124a236e9c0664d2d249bd882c7d2f61",
+    "bridge_adapter": "2809920f3af6b03f3d0c5fdea49d65c71b2d97f22e6f8374dee4334f31e111f4",
+    "rwa_marketplace": "95d1104cb2b1c0cdb1344d5f555baa6ae20ed0d779f3c00d4dbf1171845599ce",
+    "liquid_staking": "d22d3e2da9686305f34c5053b32134cc2d137abaf6fadff624a70e515110a3a5",
+    "multisig_adapter": "1482330eb05d7ece006736240eccad317c10fd0845a49a09f467f0a84d5e26fc",
+    "referral_system": "539977e8f00a2b2a5eefa04d544dcfd25f960457c3a78af0dd8ea8b0c8b8655a"
+  }
+}

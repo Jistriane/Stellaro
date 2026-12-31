@@ -1,0 +1,61 @@
+== [1/5] Seed source balance via stablecoin mint_guarded ==
+stablecoin.balance_before(source)=5000000
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 19aef4e89cb5cd7ebb900063a876037372327f9fbcee03a4541af4c176835719
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/19aef4e89cb5cd7ebb900063a876037372327f9fbcee03a4541af4c176835719
+📅 CAB2HQ7XQ2CS4ROO4E3PZVJASXUNEKWTDFGRRGIPVUFHGQC24HKZHJIZ - Success - Event: MintEvent (mint_event), to: "GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX", amount: "2000000"
+stablecoin.balance_after_mint(source)=7000000
+stablecoin.mint_status=ok
+
+== [2/5] Configure BatchExecutor stablecoin/router ==
+stablecoin.has_balance_fn=true
+
+== [3/5] Execute Batch payment transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 96da57829ef51afa9933a122a88a3cf6f285166e8f2c6a91bea1221c66ce2ce7
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/96da57829ef51afa9933a122a88a3cf6f285166e8f2c6a91bea1221c66ce2ce7
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 288a51d9f19c63155e161357e0eb7af7f6705f5f377312ed46cda762bf13aa43
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/288a51d9f19c63155e161357e0eb7af7f6705f5f377312ed46cda762bf13aa43
+📅 CAB2HQ7XQ2CS4ROO4E3PZVJASXUNEKWTDFGRRGIPVUFHGQC24HKZHJIZ - Success - Event: [{"symbol":"transfer_event"}] = {"map":[{"key":{"symbol":"amount"},"val":{"u128":"1000000"}},{"key":{"symbol":"from"},"val":{"address":"GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX"}},{"key":{"symbol":"to"},"val":{"address":"GC5LQLM7IOEC7IDE27CXOS2SH4ZXXNN7NJS3BJOZKAFSPAC2PZ34J4XX"}}]}
+batch.payment_mode=token_transfer
+batch.execute_batch result=[
+  {
+    "gas_used": 0,
+    "return_value": "1000000",
+    "success": true
+  }
+]
+stablecoin.balance_before(recipient)=7000000
+stablecoin.balance_after(recipient)=8000000
+
+== [4/5] Execute MEV protected order transaction ==
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 8c2d89968c8312eef4fc38957ba8371e926dfedec48d6964da2e7912b4f6097a
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/8c2d89968c8312eef4fc38957ba8371e926dfedec48d6964da2e7912b4f6097a
+mev_guard.nonce=000000000000000100000000000003e800000000000003b60000000069e5a799
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: cccd8ee24846beeaae7b11c022fa95250c5397981e1b7e531530a21dce86f382
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/cccd8ee24846beeaae7b11c022fa95250c5397981e1b7e531530a21dce86f382
+mev_guard.execute_protected_swap result={
+  "amount_out": "997",
+  "effective_price": "9970",
+  "slippage_bps": 0
+}
+
+== [5/5] Final checks ==
+stablecoin.balance_final(source)=8000000
+mev.mode=onchain
+strict_onchain_only=1
+
+Transactional E2E completed successfully.

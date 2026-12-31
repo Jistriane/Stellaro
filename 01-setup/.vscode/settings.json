@@ -1,0 +1,6 @@
+{
+  "prisma.pinToPrisma6": true,
+  "prisma.hidePrisma6Prompts": true,
+  "prisma.schemaPath": "apps/backend/prisma/schema.prisma",
+  "prisma.enableDiagnostics": false
+}
