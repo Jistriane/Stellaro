@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 1.25rem;
+
+  --background: 220 23.1% 2.5%;
+  --foreground: 40 52.2% 91%;
+
+  --card: 220 23.1% 5.1%;
+  --card-foreground: 40 52.2% 91%;
+
+  --popover: 220 23.1% 5.1%;
+  --popover-foreground: 40 52.2% 91%;
+
+  --primary: 35.1 55.2% 62.4%;
+  --primary-foreground: 220 23.1% 2.5%;
+
+  --secondary: 220 23.1% 7.6%;
+  --secondary-foreground: 40 52.2% 91%;
+
+  --muted: 220 23.1% 7.6%;
+  --muted-foreground: 40.8 15.2% 67.6%;
+
+  --accent: 35.9 43.2% 62.7%;
+  --accent-foreground: 220 23.1% 2.5%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 40 52.2% 91%;
+
+  --border: 220 23.1% 12%;
+  --input: 220 23.1% 12%;
+  --ring: 35.1 55.2% 62.4%;
+
+  --stellaro-bg: #050608;
+  --stellaro-bg-2: #0a0c10;
+  --stellaro-bg-3: #0f1218;
+  --stellaro-ink: #f4ecdc;
+  --stellaro-ink-dim: #b9b1a0;
+  --stellaro-ink-faint: #6a6558;
+  --stellaro-gold: #d4a86a;
+  --stellaro-gold-soft: #c9a877;
+  --stellaro-accent-rgb: 212, 168, 106;
+  --stellaro-rule: rgba(244, 236, 220, 0.07);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --radius: 1.25rem;
+
+  --background: 220 23.1% 2.5%;
+  --foreground: 40 52.2% 91%;
+
+  --card: 220 23.1% 5.1%;
+  --card-foreground: 40 52.2% 91%;
+
+  --popover: 220 23.1% 5.1%;
+  --popover-foreground: 40 52.2% 91%;
+
+  --primary: 35.1 55.2% 62.4%;
+  --primary-foreground: 220 23.1% 2.5%;
+
+  --secondary: 220 23.1% 7.6%;
+  --secondary-foreground: 40 52.2% 91%;
+
+  --muted: 220 23.1% 7.6%;
+  --muted-foreground: 40.8 15.2% 67.6%;
+
+  --accent: 35.9 43.2% 62.7%;
+  --accent-foreground: 220 23.1% 2.5%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 40 52.2% 91%;
+
+  --border: 220 23.1% 12%;
+  --input: 220 23.1% 12%;
+  --ring: 35.1 55.2% 62.4%;
+
+  --sidebar: 220 23.1% 5.1%;
+  --sidebar-foreground: 40 52.2% 91%;
+  --sidebar-primary: 35.1 55.2% 62.4%;
+  --sidebar-primary-foreground: 220 23.1% 2.5%;
+  --sidebar-accent: 220 23.1% 7.6%;
+  --sidebar-accent-foreground: 40 52.2% 91%;
+  --sidebar-border: 220 23.1% 12%;
+  --sidebar-ring: 35.1 55.2% 62.4%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(ellipse at 50% 40%, rgba(var(--stellaro-accent-rgb), 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse at 20% 10%, rgba(197, 135, 230, 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 15%, rgba(143, 212, 179, 0.06) 0%, transparent 55%);
+  }
+}
